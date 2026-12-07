@@ -1,0 +1,2594 @@
+{
+  "products": [
+    {
+      "id": "prod-iphone16pm",
+      "name": "Apple iPhone 16 Pro Max (A18 Pro, Camera Control)",
+      "slug": "apple-iphone-16-pro-max",
+      "sku": "APL-IP16PM-256",
+      "shortDescription": "Grade 5 Titanium design, 48MP Fusion camera, A18 Pro chip, and phenomenal battery life.",
+      "description": "iPhone 16 Pro Max features a strong and lightweight titanium design with larger 6.9-inch Super Retina XDR display with thinner borders. Powered by the A18 Pro chip with 6-core GPU, it delivers unprecedented mobile gaming and video editing performance. Camera Control gives you an easier way to quickly access camera tools, like zoom or depth of field.",
+      "price": 168000,
+      "salePrice": 159990,
+      "stock": 13,
+      "brandId": "brand-apple",
+      "brandName": "Apple",
+      "categoryId": "cat-smartphones",
+      "categoryName": "Smartphones",
+      "images": [
+        "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "apple",
+        "flagship",
+        "iphone",
+        "5g",
+        "titanium",
+        "camera"
+      ],
+      "variants": [
+        {
+          "id": "var-ip16-dt-256",
+          "name": "Desert Titanium / 256GB",
+          "sku": "APL-IP16PM-DT-256",
+          "price": 159990,
+          "stock": 6,
+          "attributes": {
+            "color": "Desert Titanium",
+            "storage": "256GB"
+          },
+          "available": true
+        },
+        {
+          "id": "var-ip16-bt-256",
+          "name": "Black Titanium / 256GB",
+          "sku": "APL-IP16PM-BT-256",
+          "price": 159990,
+          "stock": 5,
+          "attributes": {
+            "color": "Black Titanium",
+            "storage": "256GB"
+          },
+          "available": true
+        },
+        {
+          "id": "var-ip16-dt-512",
+          "name": "Desert Titanium / 512GB",
+          "sku": "APL-IP16PM-DT-512",
+          "price": 184990,
+          "salePrice": 179990,
+          "stock": 3,
+          "attributes": {
+            "color": "Desert Titanium",
+            "storage": "512GB"
+          },
+          "available": true
+        }
+      ],
+      "attributes": {
+        "color": [
+          "Desert Titanium",
+          "Black Titanium",
+          "Natural Titanium"
+        ],
+        "storage": [
+          "256GB",
+          "512GB",
+          "1TB"
+        ]
+      },
+      "specifications": {
+        "Display": "6.9-inch Super Retina XDR OLED, 120Hz ProMotion",
+        "Processor": "Apple A18 Pro (3nm)",
+        "Main Camera": "48MP Fusion + 48MP Ultra Wide + 12MP 5x Telephoto",
+        "Battery": "Up to 33 hours video playback",
+        "Charging": "USB-C (USB 3 speeds), MagSafe 25W",
+        "Water Resistance": "IP68 rated"
+      },
+      "features": [
+        "Tactile Camera Control button for instant framing and adjustment",
+        "Cinematic 4K 120 fps Dolby Vision recording",
+        "Action button customizable for quick tools and shortcuts",
+        "Crash Detection and Emergency SOS via Satellite"
+      ],
+      "status": "active",
+      "isFeatured": true,
+      "isFlashSale": true,
+      "flashSalePrice": 157990,
+      "isTrending": true,
+      "isBestSeller": true,
+      "isHot": true,
+      "rating": 4.9,
+      "reviewCount": 42,
+      "reviews": [
+        {
+          "id": "rev-1",
+          "customerName": "Tanvir Hossain",
+          "rating": 5,
+          "comment": "Delivered in Dhanmondi within 4 hours by Suzit delivery agent! BTRC verified IMEI, 100% original.",
+          "date": "2026-09-08",
+          "verifiedPurchase": true
+        },
+        {
+          "id": "rev-2",
+          "customerName": "Shaila Rahman",
+          "rating": 5,
+          "comment": "The Desert Titanium shade looks mesmerizing in sunlight. Excellent camera clarity.",
+          "date": "2026-09-02",
+          "verifiedPurchase": true
+        }
+      ],
+      "seo": {
+        "title": "Apple iPhone 16 Pro Max Price in BD (Original) | SuzitMart",
+        "metaDescription": "Order original Apple iPhone 16 Pro Max with A18 Pro chip and 48MP camera. Fast delivery in Dhaka (৳80) and all Bangladesh.",
+        "focusKeyword": "iphone 16 pro max price in bd",
+        "secondaryKeywords": [
+          "buy iphone 16 pro max dhaka",
+          "apple iphone 16 pro max official"
+        ],
+        "slug": "apple-iphone-16-pro-max",
+        "robots": "index,follow",
+        "ogTitle": "Apple iPhone 16 Pro Max - Authentic Official Warranty | SuzitMart",
+        "ogDescription": "Experience the A18 Pro chip, stunning 6.9-inch display and dedicated Camera Control. In stock now."
+      },
+      "createdAt": "2026-08-20T10:00:00.000Z",
+      "updatedAt": "2026-09-12T08:00:00.000Z"
+    },
+    {
+      "id": "prod-s24ultra",
+      "name": "Samsung Galaxy S24 Ultra 5G (Galaxy AI, S-Pen)",
+      "slug": "samsung-galaxy-s24-ultra",
+      "sku": "SAM-S24U-256",
+      "shortDescription": "Titanium chassis, 200MP camera with Quad Tele system, Snapdragon 8 Gen 3, and integrated S Pen.",
+      "description": "Samsung Galaxy S24 Ultra marks a new era in mobile AI with Live Translate, Circle to Search with Google, and Note Assist. Constructed with a titanium frame and flat Corning Gorilla Armor glass for 75% reduced reflections.",
+      "price": 148000,
+      "salePrice": 139990,
+      "stock": 9,
+      "brandId": "brand-samsung",
+      "brandName": "Samsung",
+      "categoryId": "cat-smartphones",
+      "categoryName": "Smartphones",
+      "images": [
+        "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "samsung",
+        "flagship",
+        "galaxy-ai",
+        "spen",
+        "200mp",
+        "5g"
+      ],
+      "variants": [
+        {
+          "id": "var-s24-tg-256",
+          "name": "Titanium Gray / 12GB+256GB",
+          "sku": "SAM-S24U-TG-256",
+          "price": 139990,
+          "stock": 5,
+          "attributes": {
+            "color": "Titanium Gray",
+            "storage": "256GB"
+          },
+          "available": true
+        },
+        {
+          "id": "var-s24-tb-512",
+          "name": "Titanium Black / 12GB+512GB",
+          "sku": "SAM-S24U-TB-512",
+          "price": 154990,
+          "salePrice": 149990,
+          "stock": 4,
+          "attributes": {
+            "color": "Titanium Black",
+            "storage": "512GB"
+          },
+          "available": true
+        }
+      ],
+      "attributes": {
+        "color": [
+          "Titanium Gray",
+          "Titanium Black",
+          "Titanium Violet"
+        ],
+        "storage": [
+          "256GB",
+          "512GB"
+        ]
+      },
+      "specifications": {
+        "Display": "6.8-inch Dynamic AMOLED 2X, QHD+, 1-120Hz, 2600 nits",
+        "Processor": "Snapdragon 8 Gen 3 for Galaxy",
+        "Camera": "200MP Wide + 50MP 5x + 10MP 3x + 12MP Ultra-wide",
+        "Battery": "5000 mAh with 45W fast charging",
+        "Stylus": "Embedded S Pen with 2.8ms latency"
+      },
+      "features": [
+        "Galaxy AI Suite: Instant Interpreter, Circle to Search & Photo Assist",
+        "200MP Nightography engine with AI Zoom enhancement",
+        "Titanium shield and scratch-resistant Gorilla Armor glass"
+      ],
+      "status": "active",
+      "isFeatured": true,
+      "isFlashSale": false,
+      "isTrending": true,
+      "isBestSeller": true,
+      "isHot": true,
+      "rating": 4.8,
+      "reviewCount": 31,
+      "reviews": [
+        {
+          "id": "rev-3",
+          "customerName": "Nasir Uddin",
+          "rating": 5,
+          "comment": "S Pen makes taking meeting notes effortless. Outstanding display outdoors.",
+          "date": "2026-08-30",
+          "verifiedPurchase": true
+        }
+      ],
+      "seo": {
+        "title": "Samsung Galaxy S24 Ultra Best Price in Bangladesh | SuzitMart",
+        "metaDescription": "Shop genuine Samsung Galaxy S24 Ultra 5G with Galaxy AI and Snapdragon 8 Gen 3. Express delivery inside Dhaka ৳80.",
+        "focusKeyword": "samsung galaxy s24 ultra bd",
+        "secondaryKeywords": [
+          "s24 ultra price in bangladesh",
+          "samsung s24 ultra official"
+        ],
+        "slug": "samsung-galaxy-s24-ultra",
+        "robots": "index,follow"
+      },
+      "createdAt": "2026-08-22T10:00:00.000Z",
+      "updatedAt": "2026-09-10T11:00:00.000Z"
+    },
+    {
+      "id": "prod-sonyxm5",
+      "name": "Sony WH-1000XM5 Wireless Noise Canceling Headphones",
+      "slug": "sony-wh-1000xm5-headphones",
+      "sku": "SNY-WH1000XM5-BLK",
+      "shortDescription": "Industry-leading Active Noise Cancellation with dual processors and 8 microphones for unparalleled quiet.",
+      "description": "The Sony WH-1000XM5 headphones rewrite the rules for distraction-free listening. Two processors control 8 microphones for remarkable noise cancellation and exceptional call quality with Precise Voice Pickup Technology. Enjoy 30 hours of continuous playback with quick charging.",
+      "price": 39500,
+      "salePrice": 35990,
+      "stock": 16,
+      "brandId": "brand-sony",
+      "brandName": "Sony",
+      "categoryId": "cat-audio",
+      "categoryName": "Audio & Sound",
+      "images": [
+        "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "sony",
+        "headphones",
+        "anc",
+        "wireless",
+        "ldac",
+        "audio"
+      ],
+      "variants": [
+        {
+          "id": "var-xm5-blk",
+          "name": "Black",
+          "sku": "SNY-XM5-BLK",
+          "price": 35990,
+          "stock": 9,
+          "attributes": {
+            "color": "Black"
+          },
+          "available": true
+        },
+        {
+          "id": "var-xm5-slv",
+          "name": "Silver Platinum",
+          "sku": "SNY-XM5-SLV",
+          "price": 35990,
+          "stock": 7,
+          "attributes": {
+            "color": "Silver Platinum"
+          },
+          "available": true
+        }
+      ],
+      "attributes": {
+        "color": [
+          "Black",
+          "Silver Platinum",
+          "Midnight Blue"
+        ]
+      },
+      "specifications": {
+        "Driver Unit": "30mm Carbon Fiber composite dome",
+        "Noise Canceling": "Integrated Processor V1 + HD Noise Canceling Processor QN1",
+        "Frequency Response": "4Hz - 40,000Hz (Hi-Res Audio Wireless via LDAC)",
+        "Battery Life": "30 hours (ANC On), 40 hours (ANC Off)",
+        "Weight": "250g ultra-light soft-fit leather"
+      },
+      "features": [
+        "Auto NC Optimizer dynamically adjusts to ambient pressure and wearing conditions",
+        "Speak-to-Chat automatically pauses playback when you start speaking",
+        "Multipoint Bluetooth connection allows pairing two devices simultaneously"
+      ],
+      "status": "active",
+      "isFeatured": true,
+      "isFlashSale": true,
+      "flashSalePrice": 34990,
+      "isTrending": true,
+      "isBestSeller": true,
+      "isHot": false,
+      "rating": 4.9,
+      "reviewCount": 28,
+      "reviews": [
+        {
+          "id": "rev-4",
+          "customerName": "Zubair Al Mamun",
+          "rating": 5,
+          "comment": "Flawless noise cancellation. Mutes loud traffic and air conditioners instantly.",
+          "date": "2026-09-04",
+          "verifiedPurchase": true
+        }
+      ],
+      "seo": {
+        "title": "Sony WH-1000XM5 Price in Bangladesh | SuzitMart Official",
+        "metaDescription": "Experience industry-leading ANC with Sony WH-1000XM5 wireless headphones. Authentic stock with fast delivery in BD.",
+        "focusKeyword": "sony wh-1000xm5 bd",
+        "secondaryKeywords": [
+          "sony wh1000xm5 price in bd",
+          "best noise canceling headphones bd"
+        ],
+        "slug": "sony-wh-1000xm5-headphones",
+        "robots": "index,follow"
+      },
+      "createdAt": "2026-08-25T10:00:00.000Z",
+      "updatedAt": "2026-09-11T14:00:00.000Z"
+    },
+    {
+      "name": "Apple MacBook Air 15\" (M3 Chip, 16GB Unified Memory)",
+      "slug": "apple-macbook-air-15-m3",
+      "sku": "APL-MBA15-M3-512",
+      "price": 188000,
+      "salePrice": 178990,
+      "stock": 7,
+      "categoryId": "cat-electronics",
+      "categoryName": "Electronics & Gadgets",
+      "categorySlug": "electronics",
+      "brandId": "brand-apple",
+      "brandName": "Apple",
+      "shortDescription": "Strikingly thin design, 15.3-inch Liquid Retina display, M3 speed, and up to 18 hours battery life.",
+      "description": "MacBook Air sails through work and play with the M3 chip. Built using 3-nanometer technology, it brings enhanced ray tracing, hardware-accelerated mesh shading, and dual external display support with laptop lid closed.",
+      "images": [
+        "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "apple",
+        "macbook",
+        "m3",
+        "laptop",
+        "productivity"
+      ],
+      "status": "active",
+      "isFlashSale": true,
+      "isTrending": false,
+      "isBestSeller": true,
+      "isHot": true,
+      "isFeatured": true,
+      "seo": {
+        "title": "MacBook Air 15 M3 16GB 512GB Price in Bangladesh | SuzitMart",
+        "metaDescription": "Shop official Apple MacBook Air 15 with M3 chip and 16GB RAM in Bangladesh. Nationwide delivery, secure warranty.",
+        "focusKeyword": "macbook air 15 m3 price in bd",
+        "secondaryKeywords": [
+          "apple",
+          "macbook",
+          "m3",
+          "laptop",
+          "productivity"
+        ],
+        "seoTags": [
+          "apple",
+          "macbook",
+          "m3",
+          "laptop",
+          "productivity"
+        ],
+        "metaKeywords": [
+          "apple",
+          "macbook",
+          "m3",
+          "laptop",
+          "productivity"
+        ],
+        "slug": "apple-macbook-air-15-m3",
+        "canonicalUrl": "https://suzitmart.com.bd/products/apple-macbook-air-15-m3",
+        "robots": "index,follow",
+        "ogTitle": "MacBook Air 15 M3 16GB 512GB Price in Bangladesh | SuzitMart",
+        "ogDescription": "Shop official Apple MacBook Air 15 with M3 chip and 16GB RAM in Bangladesh. Nationwide delivery, secure warranty.",
+        "ogImage": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+        "schemaType": "Product",
+        "seoScore": 63
+      },
+      "actor": "Tanvir Ahmed (Super Admin)",
+      "id": "prod-macbookair15",
+      "updatedAt": "2026-09-14T17:56:28.134Z"
+    },
+    {
+      "id": "prod-nikeairmax",
+      "name": "Nike Air Max Pulse Athletic Lifestyle Sneakers",
+      "slug": "nike-air-max-pulse-sneakers",
+      "sku": "NKE-AMP-BLK",
+      "shortDescription": "Underground music-inspired design with point-loaded Air cushioning for unbeatable bounce.",
+      "description": "Drawing inspiration from the London music scene, the Nike Air Max Pulse delivers an energetic touch to the iconic Air Max line. A point-loaded cushioning system revamps the plush Air Max 270 unit to deliver better bounce and support.",
+      "price": 14500,
+      "salePrice": 12890,
+      "stock": 25,
+      "brandId": "brand-nike",
+      "brandName": "Nike",
+      "categoryId": "cat-fashion",
+      "categoryName": "Fashion & Apparel",
+      "images": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "nike",
+        "sneakers",
+        "air-max",
+        "running",
+        "lifestyle"
+      ],
+      "variants": [
+        {
+          "id": "var-nike-41",
+          "name": "Black / Red - EU 41",
+          "sku": "NKE-AMP-BLK-41",
+          "price": 12890,
+          "stock": 8,
+          "attributes": {
+            "size": "EU 41",
+            "color": "Black/Red"
+          },
+          "available": true
+        },
+        {
+          "id": "var-nike-42",
+          "name": "Black / Red - EU 42",
+          "sku": "NKE-AMP-BLK-42",
+          "price": 12890,
+          "stock": 10,
+          "attributes": {
+            "size": "EU 42",
+            "color": "Black/Red"
+          },
+          "available": true
+        },
+        {
+          "id": "var-nike-43",
+          "name": "Black / Red - EU 43",
+          "sku": "NKE-AMP-BLK-43",
+          "price": 12890,
+          "stock": 7,
+          "attributes": {
+            "size": "EU 43",
+            "color": "Black/Red"
+          },
+          "available": true
+        }
+      ],
+      "attributes": {
+        "size": [
+          "EU 40",
+          "EU 41",
+          "EU 42",
+          "EU 43",
+          "EU 44"
+        ]
+      },
+      "specifications": {
+        "Upper Material": "Textile mesh with leather and synthetic overlays",
+        "Midsole": "Foam midsole with point-loaded Air unit",
+        "Outsole": "Rubber Waffle traction outsole",
+        "Origin": "Vietnam"
+      },
+      "features": [
+        "Plush Air cushioning targeted for everyday commute and running",
+        "Breathable dual-layered mesh upper for thermal ventilation",
+        "Reflective heel accents for nighttime visibility"
+      ],
+      "status": "active",
+      "isFeatured": false,
+      "isTrending": true,
+      "isFlashSale": true,
+      "flashSalePrice": 11990,
+      "isBestSeller": false,
+      "isHot": false,
+      "rating": 4.7,
+      "reviewCount": 15,
+      "reviews": [],
+      "seo": {
+        "title": "Original Nike Air Max Pulse Shoes in BD | SuzitMart Fashion",
+        "metaDescription": "Buy authentic Nike Air Max Pulse sneakers in Bangladesh. Cash on delivery in Dhaka and nationwide.",
+        "focusKeyword": "nike air max bd",
+        "secondaryKeywords": [
+          "nike shoes price in bangladesh",
+          "original sneakers dhaka"
+        ],
+        "slug": "nike-air-max-pulse-sneakers",
+        "robots": "index,follow"
+      },
+      "createdAt": "2026-09-01T10:00:00.000Z",
+      "updatedAt": "2026-09-10T12:00:00.000Z"
+    },
+    {
+      "id": "prod-marshallemberton",
+      "name": "Marshall Emberton II Portable Bluetooth Speaker",
+      "slug": "marshall-emberton-ii-speaker",
+      "sku": "MSH-EMB2-BRS",
+      "shortDescription": "Iconic 30+ hours of heavy playtime, IP67 dust and waterproof rating, and True Stereophonic sound.",
+      "description": "Emberton II packs a punch that is bigger than its size. Two 2-inch full-range drivers and two passive radiators deliver the heavy Marshall sound you know and love. Experience absolute 360° sound with True Stereophonic.",
+      "price": 21500,
+      "salePrice": 18490,
+      "stock": 12,
+      "brandId": "brand-marshall",
+      "brandName": "Marshall",
+      "categoryId": "cat-audio",
+      "categoryName": "Audio & Sound",
+      "images": [
+        "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "marshall",
+        "speaker",
+        "bluetooth",
+        "waterproof",
+        "vintage"
+      ],
+      "variants": [
+        {
+          "id": "var-emb2-brass",
+          "name": "Black and Brass",
+          "sku": "MSH-EMB2-BRS",
+          "price": 18490,
+          "stock": 8,
+          "attributes": {
+            "color": "Black & Brass"
+          },
+          "available": true
+        },
+        {
+          "id": "var-emb2-cream",
+          "name": "Cream Gold",
+          "sku": "MSH-EMB2-CRM",
+          "price": 18490,
+          "stock": 4,
+          "attributes": {
+            "color": "Cream Gold"
+          },
+          "available": true
+        }
+      ],
+      "attributes": {
+        "color": [
+          "Black & Brass",
+          "Cream Gold"
+        ]
+      },
+      "specifications": {
+        "Playtime": "30+ continuous hours",
+        "Charging": "3 hours for full charge, 20 mins for 4 hours",
+        "Water Resistance": "IP67 waterproof and dustproof",
+        "Connectivity": "Bluetooth 5.1 with Stack Mode support"
+      },
+      "features": [
+        "Stack Mode lets you pair with other Emberton II speakers for amplified sound",
+        "Classic Marshall vinyl texture with solid brass metal grille",
+        "Multi-directional control knob for power, volume and tracks"
+      ],
+      "status": "active",
+      "isFeatured": true,
+      "isTrending": true,
+      "isBestSeller": true,
+      "isHot": true,
+      "rating": 4.8,
+      "reviewCount": 22,
+      "reviews": [],
+      "seo": {
+        "title": "Marshall Emberton II Bluetooth Speaker BD Price | SuzitMart",
+        "metaDescription": "Get genuine Marshall Emberton II wireless speaker in Bangladesh. 30+ hours battery, IP67 waterproof with express courier.",
+        "focusKeyword": "marshall emberton ii bd",
+        "secondaryKeywords": [
+          "marshall bluetooth speaker price in bd",
+          "emberton 2 dhaka"
+        ],
+        "slug": "marshall-emberton-ii-speaker",
+        "robots": "index,follow"
+      },
+      "createdAt": "2026-09-02T10:00:00.000Z",
+      "updatedAt": "2026-09-12T05:00:00.000Z"
+    },
+    {
+      "id": "prod-applewatchultra2",
+      "name": "Apple Watch Ultra 2 (GPS + Cellular, 49mm Titanium)",
+      "slug": "apple-watch-ultra-2",
+      "sku": "APL-AWU2-49TI",
+      "shortDescription": "The ultimate sports and adventure watch with S9 SiP, 3000-nit display, and precision dual-frequency GPS.",
+      "description": "The most rugged and capable Apple Watch ever. Crafted with a lightweight aerospace-grade titanium case, sapphire crystal front face, and customized Action button. Up to 72 hours of battery life in Low Power Mode.",
+      "price": 108000,
+      "salePrice": 99990,
+      "stock": 9,
+      "brandId": "brand-apple",
+      "brandName": "Apple",
+      "categoryId": "cat-wearables",
+      "categoryName": "Wearables & Smartwatches",
+      "images": [
+        "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "apple",
+        "watch",
+        "smartwatch",
+        "titanium",
+        "fitness",
+        "gps"
+      ],
+      "variants": [
+        {
+          "id": "var-awu2-ocean",
+          "name": "Titanium / Blue Ocean Band",
+          "sku": "APL-AWU2-OCN",
+          "price": 99990,
+          "stock": 4,
+          "attributes": {
+            "band": "Ocean Band Blue"
+          },
+          "available": true
+        },
+        {
+          "id": "var-awu2-trail",
+          "name": "Titanium / Orange Trail Loop",
+          "sku": "APL-AWU2-TRL",
+          "price": 99990,
+          "stock": 4,
+          "attributes": {
+            "band": "Orange Trail Loop"
+          },
+          "available": true
+        }
+      ],
+      "attributes": {
+        "band": [
+          "Ocean Band Blue",
+          "Orange Trail Loop"
+        ]
+      },
+      "specifications": {
+        "Case Size": "49mm aerospace-grade titanium",
+        "Display": "Always-On Retina display up to 3000 nits",
+        "Water Resistance": "100m water resistant, high-speed water sports certified",
+        "Connectivity": "LTE and UMTS, Wi-Fi 4, Bluetooth 5.3, Ultra Wideband 2"
+      },
+      "features": [
+        "Customizable physical Action button for instant workout and compass mark points",
+        "Dual-speaker acoustic architecture with 86-decibel siren for emergency signaling",
+        "Depth gauge with water temperature sensor and Oceanic+ app integration"
+      ],
+      "status": "active",
+      "isFeatured": true,
+      "isFlashSale": false,
+      "isTrending": true,
+      "isBestSeller": true,
+      "isHot": true,
+      "rating": 4.9,
+      "reviewCount": 34,
+      "reviews": [],
+      "seo": {
+        "title": "Apple Watch Ultra 2 BD Official Price | SuzitMart",
+        "metaDescription": "Buy original Apple Watch Ultra 2 with titanium case and cellular connectivity in Bangladesh. 100% authentic warranty.",
+        "focusKeyword": "apple watch ultra 2 bd price",
+        "secondaryKeywords": [
+          "apple watch bd",
+          "smartwatch bd online"
+        ],
+        "slug": "apple-watch-ultra-2",
+        "robots": "index,follow"
+      },
+      "createdAt": "2026-09-03T10:00:00.000Z",
+      "updatedAt": "2026-09-12T06:00:00.000Z"
+    },
+    {
+      "id": "prod-anker737",
+      "name": "Anker 737 Power Bank (PowerCore 24K, 140W Two-Way Fast Charge)",
+      "slug": "anker-737-power-bank-24k",
+      "sku": "ANK-737-140W",
+      "shortDescription": "Ultra-powerful 140W fast-charging power bank with smart digital display and 24,000mAh capacity.",
+      "description": "Equipped with the latest Power Delivery 3.1 and bi-directional technology to quickly recharge the portable charger or get a 140W ultra-powerful charge for MacBook, iPhone, and Samsung phones. The smart digital screen shows real-time output and remaining recharge time.",
+      "price": 15500,
+      "salePrice": 12990,
+      "stock": 20,
+      "brandId": "brand-anker",
+      "brandName": "Anker",
+      "categoryId": "cat-accessories",
+      "categoryName": "Accessories & Power",
+      "images": [
+        "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1622445262464-84b14e3235b3?auto=format&fit=crop&w=800&q=80"
+      ],
+      "tags": [
+        "anker",
+        "powerbank",
+        "fast-charging",
+        "140w",
+        "type-c",
+        "gadgets"
+      ],
+      "variants": [
+        {
+          "id": "var-ank737-blk",
+          "name": "24,000mAh / 140W Dark Gray",
+          "sku": "ANK-737-GRY",
+          "price": 12990,
+          "stock": 20,
+          "attributes": {
+            "color": "Dark Gray"
+          },
+          "available": true
+        }
+      ],
+      "attributes": {
+        "color": [
+          "Dark Gray"
+        ]
+      },
+      "specifications": {
+        "Capacity": "24,000 mAh (86.4Wh)",
+        "Output Power": "140W Max single port PD 3.1",
+        "Input Power": "140W Max ultra-fast bi-directional recharge",
+        "Ports": "2x USB-C + 1x USB-A"
+      },
+      "features": [
+        "Intelligent digital display shows power output and recharge countdown",
+        "GaNPrime technology for higher efficiency and lower operating temperature",
+        "Airline approved carry-on capacity"
+      ],
+      "status": "active",
+      "isFeatured": true,
+      "isFlashSale": true,
+      "flashSalePrice": 11990,
+      "isTrending": true,
+      "isBestSeller": false,
+      "isHot": true,
+      "rating": 4.8,
+      "reviewCount": 45,
+      "reviews": [],
+      "seo": {
+        "title": "Anker 737 140W Power Bank Price in Bangladesh | SuzitMart",
+        "metaDescription": "Shop Anker 737 Power Bank 24000mAh 140W with digital display in BD. Best price, verified warranty and fast delivery.",
+        "focusKeyword": "anker 737 power bank price in bd",
+        "secondaryKeywords": [
+          "anker powerbank bd",
+          "laptop power bank bd"
+        ],
+        "slug": "anker-737-power-bank-24k",
+        "robots": "index,follow"
+      },
+      "createdAt": "2026-09-04T10:00:00.000Z",
+      "updatedAt": "2026-09-12T07:00:00.000Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-electronics",
+      "name": "Electronics & Gadgets",
+      "slug": "electronics",
+      "description": "Flagship smartphones, high-fidelity audio, computing, and smart accessories.",
+      "image": "https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=600&q=80",
+      "bannerImage": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
+      "displayOrder": 1,
+      "isActive": true,
+      "seo": {
+        "title": "Electronics & Gadgets Online Store in Bangladesh | SuzitMart",
+        "metaDescription": "Shop original authentic electronics, smartphones, laptops, and audio gear with official warranty and express delivery.",
+        "focusKeyword": "electronics bangladesh",
+        "secondaryKeywords": [
+          "smartphones dhaka",
+          "laptops online",
+          "audio gear"
+        ],
+        "slug": "electronics",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "cat-smartphones",
+      "name": "Smartphones",
+      "slug": "smartphones",
+      "description": "Latest iPhones, Galaxy flagships, and premium 5G smartphones.",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+      "parentId": "cat-electronics",
+      "displayOrder": 2,
+      "isActive": true,
+      "seo": {
+        "title": "Buy Latest Smartphones at Best Prices in BD | SuzitMart",
+        "metaDescription": "Find authentic iPhones, Samsung Galaxy, and Xiaomi smartphones with fast delivery and BTRC official approval.",
+        "focusKeyword": "smartphones bd",
+        "secondaryKeywords": [
+          "iphone 16 pro price bd",
+          "samsung s24 ultra bd"
+        ],
+        "slug": "smartphones",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "cat-audio",
+      "name": "Audio & Sound",
+      "slug": "audio",
+      "description": "Noise-canceling headphones, audiophile monitors, and portable speakers.",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+      "parentId": "cat-electronics",
+      "displayOrder": 3,
+      "isActive": true,
+      "seo": {
+        "title": "Premium Audio & Noise Canceling Headphones BD | SuzitMart",
+        "metaDescription": "Explore Sony, Marshall, and Bose headphones and wireless speakers with crystal-clear acoustics.",
+        "focusKeyword": "headphones bd",
+        "secondaryKeywords": [
+          "sony wh1000xm5 bd",
+          "marshall speaker"
+        ],
+        "slug": "audio",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "cat-fashion",
+      "name": "Fashion & Apparel",
+      "slug": "fashion",
+      "description": "Contemporary menswear, athletic footwear, and curated essentials.",
+      "image": "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=600&q=80",
+      "displayOrder": 4,
+      "isActive": true,
+      "seo": {
+        "title": "Contemporary Menswear & Footwear Fashion | SuzitMart",
+        "metaDescription": "Elevate your wardrobe with premium cotton shirts, athletic sneakers, and stylish casual wear.",
+        "focusKeyword": "fashion bangladesh",
+        "secondaryKeywords": [
+          "menswear dhaka",
+          "sneakers online"
+        ],
+        "slug": "fashion",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "cat-lifestyle",
+      "name": "Home & Lifestyle",
+      "slug": "lifestyle",
+      "description": "Smart air purifiers, custom keyboards, and productivity gadgets.",
+      "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
+      "displayOrder": 5,
+      "isActive": true,
+      "seo": {
+        "title": "Smart Home Gadgets & Productivity Essentials | SuzitMart",
+        "metaDescription": "Transform your living and workspace with smart lifestyle appliances and ergonomic accessories.",
+        "focusKeyword": "smart home appliances bd",
+        "secondaryKeywords": [
+          "air purifier dhaka",
+          "mechanical keyboard"
+        ],
+        "slug": "lifestyle",
+        "robots": "index,follow"
+      }
+    }
+  ],
+  "brands": [
+    {
+      "id": "brand-apple",
+      "name": "Apple",
+      "slug": "apple",
+      "logo": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=200&q=80",
+      "description": "Designed in California. Pioneers in consumer electronics, mobile phones, and computers.",
+      "isActive": true,
+      "seo": {
+        "title": "Apple Products in Bangladesh - Official Store | SuzitMart",
+        "metaDescription": "Buy genuine Apple iPhone, MacBook, and Apple Watch with manufacturer warranty and fast delivery.",
+        "focusKeyword": "apple store bangladesh",
+        "secondaryKeywords": [
+          "apple authorized seller bd",
+          "iphone official bd"
+        ],
+        "slug": "apple",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "brand-samsung",
+      "name": "Samsung",
+      "slug": "samsung",
+      "logo": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=200&q=80",
+      "description": "Global leader in mobile innovation, dynamic AMOLED displays, and smart tech.",
+      "isActive": true,
+      "seo": {
+        "title": "Samsung Flagship Phones & Electronics in BD | SuzitMart",
+        "metaDescription": "Explore Samsung Galaxy S-series, Z-series, and smart accessories with nationwide delivery.",
+        "focusKeyword": "samsung bangladesh",
+        "secondaryKeywords": [
+          "samsung s24 ultra bd",
+          "samsung galaxy store"
+        ],
+        "slug": "samsung",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "brand-sony",
+      "name": "Sony",
+      "slug": "sony",
+      "logo": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=200&q=80",
+      "description": "Industry-leading noise canceling technology, professional imaging, and audio.",
+      "isActive": true,
+      "seo": {
+        "title": "Sony Audio, Headphones & Cameras in BD | SuzitMart",
+        "metaDescription": "Experience industry-standard active noise cancellation with Sony 1000X headphones.",
+        "focusKeyword": "sony headphones bd",
+        "secondaryKeywords": [
+          "sony wh1000xm5",
+          "sony audio bd"
+        ],
+        "slug": "sony",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "brand-nike",
+      "name": "Nike",
+      "slug": "nike",
+      "logo": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=200&q=80",
+      "description": "Just Do It. World-class performance athletic wear, lifestyle shoes, and sportswear.",
+      "isActive": true,
+      "seo": {
+        "title": "Authentic Nike Sneakers & Apparel in BD | SuzitMart",
+        "metaDescription": "Original Nike sneakers, Air Max, running shoes, and gym gear delivered to your doorstep.",
+        "focusKeyword": "nike sneakers bd",
+        "secondaryKeywords": [
+          "nike air max price bd",
+          "original nike dhaka"
+        ],
+        "slug": "nike",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "brand-marshall",
+      "name": "Marshall",
+      "slug": "marshall",
+      "logo": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=200&q=80",
+      "description": "Iconic rock-and-roll guitar amps translated into legendary portable audio speakers.",
+      "isActive": true,
+      "seo": {
+        "title": "Marshall Bluetooth Speakers & Headphones in BD | SuzitMart",
+        "metaDescription": "Signature heavy bass, vintage styling, and multi-directional sound from Marshall.",
+        "focusKeyword": "marshall speaker bd",
+        "secondaryKeywords": [
+          "marshall emberton ii",
+          "marshall audio"
+        ],
+        "slug": "marshall",
+        "robots": "index,follow"
+      }
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-5445",
+      "orderNumber": "SZT-5445",
+      "customerId": "cust-1795587167776",
+      "customerName": "Live Checkout Test",
+      "customerPhone": "01799887766",
+      "customerEmail": "",
+      "customerIp": "127.0.0.1",
+      "source": "web",
+      "assignedModerator": "Unassigned",
+      "internalNotes": [],
+      "shippingAddress": {
+        "address": "House 10 Road 5 Dhanmondi Dhaka",
+        "area": "dhanmondi",
+        "isDhaka": true,
+        "city": "Dhaka"
+      },
+      "items": [
+        {
+          "productId": "prod-1",
+          "productName": "Item",
+          "productImage": "",
+          "price": 0,
+          "quantity": 1,
+          "stock": 10,
+          "sku": "SKU-GEN"
+        }
+      ],
+      "subtotal": 0,
+      "discount": 0,
+      "shippingFee": 80,
+      "pointsDiscount": 0,
+      "total": 80,
+      "status": "pending",
+      "orderStatus": "Pending",
+      "paymentMethod": "cod",
+      "paymentStatus": "pending",
+      "timeline": [
+        {
+          "status": "pending",
+          "timestamp": "2026-11-25T06:12:47.776Z",
+          "title": "Order Placed",
+          "description": "Order placed successfully via COD."
+        }
+      ],
+      "courier": null,
+      "earnedPoints": 8,
+      "trackingCode": "TRK-5445-7776",
+      "createdAt": "2026-11-25T06:12:47.776Z",
+      "updatedAt": "2026-11-26T04:36:21.673Z"
+    },
+    {
+      "id": "ORD-6742",
+      "orderNumber": "APX-6742",
+      "customerId": "cust-1789309592453",
+      "customerName": "Suzit",
+      "customerPhone": "01302906374",
+      "customerEmail": "suzitsar27@gmail.com",
+      "shippingAddress": {
+        "address": "Subidpur,Madhabpur,Habiganj",
+        "area": "dhanmondi",
+        "isDhaka": true,
+        "city": "Dhaka"
+      },
+      "items": [
+        {
+          "productId": "prod-applewatchultra2",
+          "productName": "Apple Watch Ultra 2 (GPS + Cellular, 49mm Titanium)",
+          "productImage": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80",
+          "variantId": "var-awu2-ocean",
+          "variantName": "Titanium / Blue Ocean Band",
+          "price": 99990,
+          "quantity": 1,
+          "stock": 9,
+          "sku": "APL-AWU2-49TI"
+        },
+        {
+          "productId": "prod-iphone16pm",
+          "productName": "Apple iPhone 16 Pro Max (A18 Pro, Camera Control)",
+          "productImage": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80",
+          "price": 159990,
+          "quantity": 1,
+          "stock": 13,
+          "sku": "APL-IP16PM-256"
+        }
+      ],
+      "subtotal": 259980,
+      "discount": 0,
+      "shippingFee": 0,
+      "pointsDiscount": 0,
+      "total": 259980,
+      "status": "confirmed",
+      "paymentMethod": "cod",
+      "paymentStatus": "pending",
+      "timeline": [
+        {
+          "status": "confirmed",
+          "timestamp": "2026-09-13T14:26:32.453Z",
+          "title": "Order Confirmed",
+          "description": "Order placed successfully via COD."
+        }
+      ],
+      "courier": {
+        "provider": "pathao",
+        "trackingId": "TRK-6742-2453",
+        "consignmentId": "PTH-179176",
+        "status": "pending_dispatch",
+        "lastCheckpoint": "Pathao Sorting Hub, Dhaka"
+      },
+      "earnedPoints": 25998,
+      "createdAt": "2026-09-13T14:26:32.453Z",
+      "updatedAt": "2026-09-13T14:26:32.453Z"
+    },
+    {
+      "id": "ORD-9821",
+      "orderNumber": "APX-9821",
+      "customerId": "cust-1",
+      "customerName": "Kazi Mahin",
+      "customerPhone": "01712345678",
+      "customerEmail": "mahin@example.com",
+      "shippingAddress": {
+        "address": "Apartment 4B, House 14, Road 7",
+        "area": "Dhanmondi",
+        "isDhaka": true,
+        "city": "Dhaka",
+        "note": "Call before arriving at security gate"
+      },
+      "items": [
+        {
+          "productId": "prod-sonyxm5",
+          "productName": "Sony WH-1000XM5 Wireless Noise Canceling Headphones",
+          "productImage": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=400&q=80",
+          "variantId": "var-xm5-blk",
+          "variantName": "Black",
+          "price": 35990,
+          "quantity": 1,
+          "stock": 9,
+          "sku": "SNY-XM5-BLK"
+        }
+      ],
+      "subtotal": 35990,
+      "discount": 0,
+      "shippingFee": 80,
+      "total": 36070,
+      "status": "out_for_delivery",
+      "paymentMethod": "cod",
+      "paymentStatus": "pending",
+      "timeline": [
+        {
+          "status": "confirmed",
+          "timestamp": "2026-09-12T09:30:00.000Z",
+          "title": "Order Confirmed",
+          "description": "Customer order placed and phone verified."
+        },
+        {
+          "status": "processing",
+          "timestamp": "2026-09-12T10:15:00.000Z",
+          "title": "Order Processing & Quality Checked",
+          "description": "Stock reserved and serial numbers recorded in warehouse."
+        },
+        {
+          "status": "packed",
+          "timestamp": "2026-09-12T11:00:00.000Z",
+          "title": "Packed & Barcoded",
+          "description": "Order packed in tamper-proof security courier packaging."
+        },
+        {
+          "status": "out_for_delivery",
+          "timestamp": "2026-09-12T12:30:00.000Z",
+          "title": "Out for Delivery with Agent",
+          "description": "Handed over to delivery agent Tanvir Ahmed (Phone: 01822334455)."
+        },
+        {
+          "status": "delivered",
+          "timestamp": "2026-09-13T13:21:53.354Z",
+          "title": "Successfully Delivered & COD Collected",
+          "description": "Customer received package and verified items. Collected Cash on Delivery ৳36070.",
+          "actor": "Steadfast Courier"
+        },
+        {
+          "status": "out_for_delivery",
+          "timestamp": "2026-09-13T13:21:58.360Z",
+          "title": "Re-dispatched for Delivery",
+          "description": "Package back on delivery route with rider.",
+          "actor": "Steadfast Courier"
+        }
+      ],
+      "courier": {
+        "provider": "own_agent",
+        "trackingId": "TRK-DH-9821",
+        "consignmentId": "CNS-55018",
+        "status": "out_for_delivery",
+        "lastCheckpoint": "Dhanmondi Delivery Hub",
+        "lastCheckpointTime": "2026-09-13T13:21:58.360Z"
+      },
+      "assignedAgent": {
+        "agentId": "agent-2",
+        "agentName": "Tanvir Ahmed",
+        "agentPhone": "01822334455",
+        "currentLocation": {
+          "latitude": 23.74595,
+          "longitude": 90.37464,
+          "speed": 18,
+          "heading": 261,
+          "accuracy": 3,
+          "landmark": "Near Dhanmondi 27 Plaza, approaching destination",
+          "updatedAt": "2026-09-13T13:21:48.429Z"
+        }
+      },
+      "earnedPoints": 360,
+      "createdAt": "2026-09-12T09:30:00.000Z",
+      "updatedAt": "2026-09-13T13:21:58.360Z"
+    },
+    {
+      "id": "ORD-9818",
+      "orderNumber": "APX-9818",
+      "customerId": "cust-2",
+      "customerName": "Arafat Rahman",
+      "customerPhone": "01999887766",
+      "shippingAddress": {
+        "address": "House 12, GEC Circle",
+        "area": "Chattogram Metro",
+        "isDhaka": false,
+        "city": "Chattogram"
+      },
+      "items": [
+        {
+          "productId": "prod-marshallemberton",
+          "productName": "Marshall Emberton II Portable Bluetooth Speaker",
+          "productImage": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=400&q=80",
+          "variantId": "var-emb2-brass",
+          "variantName": "Black and Brass",
+          "price": 18490,
+          "quantity": 1,
+          "stock": 8,
+          "sku": "MSH-EMB2-BRS"
+        }
+      ],
+      "subtotal": 18490,
+      "discount": 500,
+      "shippingFee": 130,
+      "total": 18120,
+      "status": "shipped",
+      "paymentMethod": "bkash",
+      "paymentStatus": "paid",
+      "timeline": [
+        {
+          "status": "confirmed",
+          "timestamp": "2026-09-11T16:00:00.000Z",
+          "title": "Order Confirmed",
+          "description": "Prepaid via bKash TrxID: 9MK871239."
+        },
+        {
+          "status": "shipped",
+          "timestamp": "2026-09-12T08:00:00.000Z",
+          "title": "Dispatched via Steadfast Courier",
+          "description": "Consignment transferred to Steadfast Chattogram Express Line."
+        }
+      ],
+      "courier": {
+        "provider": "steadfast",
+        "trackingId": "SF-CTG-449102",
+        "consignmentId": "SF-CONS-88210",
+        "status": "in_transit",
+        "lastCheckpoint": "Steadfast Central Sorting Hub, Tejgaon",
+        "lastCheckpointTime": "2026-09-12T08:00:00.000Z"
+      },
+      "earnedPoints": 180,
+      "createdAt": "2026-09-11T16:00:00.000Z",
+      "updatedAt": "2026-09-12T08:00:00.000Z"
+    }
+  ],
+  "shippingSettings": {
+    "dhakaCharge": 80,
+    "outsideDhakaCharge": 130,
+    "freeShippingThreshold": 5000,
+    "dhakaAreas": [
+      {
+        "id": "area-dhanmondi",
+        "name": "Dhanmondi",
+        "charge": 80,
+        "estimatedDelivery": "Same Day / 24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-gulshan",
+        "name": "Gulshan (1 & 2)",
+        "charge": 80,
+        "estimatedDelivery": "Same Day / 24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-banani",
+        "name": "Banani",
+        "charge": 80,
+        "estimatedDelivery": "Same Day / 24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-uttara",
+        "name": "Uttara",
+        "charge": 80,
+        "estimatedDelivery": "24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-mirpur",
+        "name": "Mirpur (All Sections)",
+        "charge": 80,
+        "estimatedDelivery": "24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-mohammadpur",
+        "name": "Mohammadpur",
+        "charge": 80,
+        "estimatedDelivery": "24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-bashundhara",
+        "name": "Bashundhara R/A",
+        "charge": 80,
+        "estimatedDelivery": "24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-motijheel",
+        "name": "Motijheel / Dilkusha",
+        "charge": 80,
+        "estimatedDelivery": "24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-badda",
+        "name": "Badda / Rampura",
+        "charge": 80,
+        "estimatedDelivery": "24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-shyamoli",
+        "name": "Shyamoli / Kallyanpur",
+        "charge": 80,
+        "estimatedDelivery": "24 hrs",
+        "isActive": true
+      },
+      {
+        "id": "area-old-dhaka",
+        "name": "Old Dhaka / Lalbagh",
+        "charge": 80,
+        "estimatedDelivery": "24-36 hrs",
+        "isActive": true
+      }
+    ]
+  },
+  "courierProviders": [
+    {
+      "id": "courier-steadfast",
+      "name": "Steadfast Courier",
+      "code": "steadfast",
+      "apiKey": "tdpblijzutf4kzxmxxjank732uxs9wqn",
+      "apiSecret": "sijtxi83en6lhrgizududhsh",
+      "endpointUrl": "https://portal.packzy.com/api/v1",
+      "webhookSecret": "whsec_steadfast_99182",
+      "isEnabled": true,
+      "isDefault": true,
+      "isVerified": false,
+      "verificationStatus": "unverified",
+      "verificationMessage": "Credentials updated. Verification required.",
+      "helpline": "",
+      "isActive": true,
+      "actor": "Tanvir Ahmed (Super Admin)"
+    },
+    {
+      "id": "courier-pathao",
+      "name": "Pathao Courier",
+      "code": "pathao",
+      "apiKey": "pth_api_prod_551829",
+      "apiSecret": "pth_client_secret_998",
+      "endpointUrl": "https://api-hermes.pathao.com/v1",
+      "webhookSecret": "whsec_pathao_3311",
+      "isEnabled": true,
+      "isDefault": false
+    },
+    {
+      "id": "courier-redx",
+      "name": "RedX Logistics",
+      "code": "redx",
+      "apiKey": "redx_auth_token_44199",
+      "apiSecret": "redx_secret_hash_22",
+      "endpointUrl": "https://openapi.redx.com.bd/v1.0.0-beta",
+      "isEnabled": true,
+      "isDefault": false
+    }
+  ],
+  "deliveryAgents": [
+    {
+      "id": "agent-1",
+      "name": "Rafiqul Islam",
+      "phone": "01711223344",
+      "vehicleType": "bike",
+      "isActive": true,
+      "isAvailable": true,
+      "assignedOrdersCount": 2,
+      "currentLocation": {
+        "latitude": 23.7925,
+        "longitude": 90.4078,
+        "accuracy": 5,
+        "speed": 24,
+        "heading": 185,
+        "landmark": "Near Gulshan 2 Circle, Dhaka",
+        "updatedAt": "2026-09-13T12:34:13.157Z"
+      }
+    },
+    {
+      "id": "agent-2",
+      "name": "Tanvir Ahmed",
+      "phone": "01822334455",
+      "vehicleType": "bike",
+      "isActive": true,
+      "isAvailable": true,
+      "assignedOrdersCount": 1,
+      "currentLocation": {
+        "latitude": 23.74595,
+        "longitude": 90.37464,
+        "speed": 18,
+        "heading": 261,
+        "accuracy": 3,
+        "landmark": "Near Dhanmondi 27 Plaza, approaching destination",
+        "updatedAt": "2026-09-13T13:21:48.429Z"
+      }
+    }
+  ],
+  "rewardSettings": {
+    "pointsPer100Taka": 10,
+    "pointValueInTaka": 0.5,
+    "monthlySpendThreshold": 10000,
+    "expiryDays": 180,
+    "tiers": [
+      {
+        "tier": "bronze",
+        "minPoints": 0,
+        "discountPercentage": 0,
+        "multiplier": 1,
+        "freeShippingBenefit": false
+      },
+      {
+        "tier": "silver",
+        "minPoints": 500,
+        "discountPercentage": 2,
+        "multiplier": 1.25,
+        "freeShippingBenefit": false
+      },
+      {
+        "tier": "gold",
+        "minPoints": 1500,
+        "discountPercentage": 5,
+        "multiplier": 1.5,
+        "freeShippingBenefit": true
+      },
+      {
+        "tier": "platinum",
+        "minPoints": 3500,
+        "discountPercentage": 8,
+        "multiplier": 2,
+        "freeShippingBenefit": true
+      }
+    ]
+  },
+  "gifts": [
+    {
+      "id": "gift-1",
+      "name": "Suzit Premium Braided USB-C to C 100W Cable (2m)",
+      "description": "Ultra-durable Kevlar reinforced 100W fast charging cable with metallic ends and cord organizer.",
+      "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80",
+      "requiredPoints": 350,
+      "stock": 85,
+      "isAvailable": true,
+      "category": "Accessories"
+    },
+    {
+      "id": "gift-2",
+      "name": "Matte Aluminum Desktop Phone & Tablet Stand",
+      "description": "Heavyweight CNC milled aluminum folding stand with rubber anti-slip silicone cushions.",
+      "image": "https://images.unsplash.com/photo-1586775490184-b79f0621891f?w=600&auto=format&fit=crop&q=80",
+      "requiredPoints": 600,
+      "stock": 42,
+      "isAvailable": true,
+      "category": "Desk Gear"
+    },
+    {
+      "id": "gift-3",
+      "name": "Keychron Artisan Custom Switch Puller & Keycap Keyring",
+      "description": "Precision stainless steel tool with integrated mechanical switch keychain sampler.",
+      "image": "https://images.unsplash.com/photo-1595225476474-87563907a212?w=600&auto=format&fit=crop&q=80",
+      "requiredPoints": 250,
+      "stock": 120,
+      "isAvailable": true,
+      "category": "Collectibles"
+    },
+    {
+      "id": "gift-4",
+      "name": "Suzit Exclusive Waterproof Tech Pouch Organizer",
+      "description": "Weatherproof Cordura fabric with magnetic dividers for cables, chargers, power banks, and cards.",
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop&q=80",
+      "requiredPoints": 950,
+      "stock": 28,
+      "isAvailable": true,
+      "category": "Luggage & Travel"
+    },
+    {
+      "id": "gift-5",
+      "name": "Anker Magnetic Wireless Charging Pad (15W Qi2)",
+      "description": "Sleek aluminum magnetic charging puck compatible with iPhone MagSafe and Qi2 Android phones.",
+      "image": "https://images.unsplash.com/photo-1622445262464-84b1456045b6?w=600&auto=format&fit=crop&q=80",
+      "requiredPoints": 1500,
+      "stock": 15,
+      "isAvailable": true,
+      "category": "Electronics"
+    }
+  ],
+  "giftRedemptions": [],
+  "cmsSections": [
+    {
+      "id": "sec-hero",
+      "type": "hero_banner",
+      "title": "Hero Banners",
+      "displayOrder": 1,
+      "isEnabled": true,
+      "config": {
+        "autoplay": true,
+        "intervalSeconds": 5
+      }
+    },
+    {
+      "id": "sec-categories",
+      "type": "category_grid",
+      "title": "Categories",
+      "subtitle": "সব ক্যাটাগরি ব্রাউজ করুন ও পছন্দের পণ্য খুঁজুন",
+      "displayOrder": 2,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-flash",
+      "type": "flash_sale",
+      "title": "Flash Sale & Special Discounts",
+      "subtitle": "লিমিটেড স্টক - আকর্ষণীয় ছাড়ে প্রিমিয়াম প্রোডাক্ট",
+      "displayOrder": 3,
+      "isEnabled": true,
+      "config": {
+        "endsInHours": 48
+      }
+    },
+    {
+      "id": "sec-trending",
+      "type": "trending_products",
+      "title": "Trending Products",
+      "subtitle": "বর্তমান সপ্তাহের সবচেয়ে জনপ্রিয় ও ট্রেন্ডিং গ্যাজেট",
+      "displayOrder": 4,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-bestsellers",
+      "type": "best_sellers",
+      "title": "Best Selling Products",
+      "subtitle": "গ্রাহকদের সর্বাধিক পছন্দের ও বিক্রিত শীর্ষ প্রোডাক্টসমূহ",
+      "displayOrder": 5,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-hot",
+      "type": "hot_products",
+      "title": "Hot Deals & Urgent Stock",
+      "subtitle": "দ্রুত স্টক আউট হওয়ার আগে লুফে নিন হট অফারগুলো",
+      "displayOrder": 6,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-all",
+      "type": "all_products",
+      "title": "Just For You / All Products",
+      "subtitle": "দারাজের মতো শুধু আপনার জন্য সাজানো অফুরন্ত পণ্যের সম্ভার",
+      "displayOrder": 7,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-trust",
+      "type": "trust_badges",
+      "title": "Trust & Confidence",
+      "displayOrder": 8,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-brands",
+      "type": "brand_showcase",
+      "title": "Official Brands & Partners",
+      "subtitle": "100% authentic products directly sourced from verified distributors.",
+      "displayOrder": 9,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-rewards",
+      "type": "rewards_promo",
+      "title": "Earn Points, Unlock Gifts",
+      "subtitle": "Every ৳10 spent earns 1 reward point. Level up your tier for free shipping & gifts.",
+      "displayOrder": 10,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-gift-promo",
+      "type": "gift_promo",
+      "title": "Gift Center Highlights",
+      "subtitle": "Claim free gifts using your earned reward points!",
+      "displayOrder": 11,
+      "isEnabled": true,
+      "config": {}
+    },
+    {
+      "id": "sec-blog",
+      "type": "blog_preview",
+      "title": "From Our Tech & Lifestyle Journal",
+      "subtitle": "In-depth comparisons, buying guides, and product insights.",
+      "displayOrder": 12,
+      "isEnabled": true,
+      "config": {}
+    }
+  ],
+  "banners": [
+    {
+      "id": "ban-1",
+      "title": "Next-Gen Flagships Arrive",
+      "subtitle": "Experience iPhone 16 Pro Max & Galaxy S24 Ultra with genuine warranty and flat ৳80 same-day delivery.",
+      "desktopImage": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1400&q=80",
+      "mobileImage": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      "buttonText": "Shop Flagships",
+      "buttonUrl": "/shop?category=smartphones",
+      "badgeText": "Official Stock",
+      "displayOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "ban-2",
+      "title": "Studio Grade Wireless Audio",
+      "subtitle": "Immerse in pure music with Sony 1000XM5 and iconic Marshall Bluetooth speakers.",
+      "desktopImage": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80",
+      "mobileImage": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80",
+      "buttonText": "Explore Audio",
+      "buttonUrl": "/shop?category=audio",
+      "badgeText": "Up to 20% Off",
+      "displayOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "ban-3",
+      "title": "Suzit Loyalty & Free Gift Center",
+      "subtitle": "Earn points on every purchase. Redeem free t-shirts, power banks, and earbuds with zero friction.",
+      "desktopImage": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1400&q=80",
+      "mobileImage": "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?auto=format&fit=crop&w=800&q=80",
+      "buttonText": "Visit Gift Center",
+      "buttonUrl": "/gifts",
+      "badgeText": "Exclusive Rewards",
+      "displayOrder": 3,
+      "isActive": true
+    }
+  ],
+  "blogPosts": [
+    {
+      "id": "post-1",
+      "title": "Flagship Smartphone Showdown 2026: iPhone 16 Pro Max vs Galaxy S24 Ultra",
+      "slug": "flagship-smartphone-showdown-2026",
+      "excerpt": "We benchmarked the A18 Pro and Snapdragon 8 Gen 3 across cameras, sustained gaming, battery life, and AI utility.",
+      "content": "Choosing between Apple and Samsung’s premier flagships in 2026 is no longer just about operating systems—it is about how deeply camera hardware, thermals, and intelligent features enhance your everyday workflow.\n\n### Design & Ergonomics\nBoth handsets utilize Grade 5 Titanium frames, but with distinct tactile philosophies. The iPhone 16 Pro Max features gently contoured edges that feel significantly easier to hold across long sessions, despite sporting its expansive 6.9-inch display. Samsung keeps the sharp, boxy architectural lines with integrated S Pen silo.\n\n### Camera Performance & Telephoto Reach\nIn day-to-day point-and-shoot conditions, both produce exceptional dynamic range. The iPhone's new dedicated tactile Camera Control button makes switching between focal lengths and exposure compensation instantaneous without covering the viewfinder. However, for extreme concert and zoom shots past 10x, Samsung’s 50MP periscope with AI synthesis still retains superior micro-detail.\n\n### Battery Life & Thermals\nThanks to second-generation 3nm fabrication on the A18 Pro, the iPhone 16 Pro Max easily cruises past 10 hours of active screen-on time, remaining cool even through graphic-intensive sessions.",
+      "coverImage": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=80",
+      "author": "Fahim Shakil (Senior Tech Editor)",
+      "category": "Smartphones",
+      "tags": [
+        "iPhone 16 Pro Max",
+        "Galaxy S24 Ultra",
+        "Review",
+        "Smartphones"
+      ],
+      "readTime": "6 min read",
+      "status": "published",
+      "publishedAt": "2026-09-08T08:00:00.000Z",
+      "seo": {
+        "title": "iPhone 16 Pro Max vs Galaxy S24 Ultra: In-Depth Comparison 2026",
+        "metaDescription": "Read our comprehensive comparison of iPhone 16 Pro Max vs Samsung Galaxy S24 Ultra covering camera, gaming, and battery tests.",
+        "focusKeyword": "iphone 16 pro max vs galaxy s24 ultra",
+        "secondaryKeywords": [
+          "best flagship phone 2026",
+          "apple vs samsung camera comparison"
+        ],
+        "slug": "flagship-smartphone-showdown-2026",
+        "robots": "index,follow"
+      }
+    },
+    {
+      "id": "post-2",
+      "title": "How to Choose the Best Active Noise Canceling Headphones in Bangladesh",
+      "slug": "best-active-noise-canceling-headphones-guide",
+      "excerpt": "Navigating Dhaka traffic noise, office chatter, and flight commutes: here is what actually matters in ANC acoustics.",
+      "content": "Active noise cancellation has moved from a luxury aviation feature to an absolute daily necessity for anyone living in urban Bangladesh.\n\n### The Physics of ANC\nActive noise canceling headphones use dual microphone arrays: feedforward mics that pick up external environmental rumble, and feedback mics inside the earcups to analyze what your ears are actually hearing. The onboard processor generates an inverted anti-sound wave that cancels out repetitive low frequencies.\n\n### Why the Sony WH-1000XM5 Leads\nWith dual processors (V1 + QN1) controlling eight microphones, the XM5 adapts in real-time to atmospheric pressure and high-frequency human speech, making it the most effective shield against city bus horns and crowded cafes.",
+      "coverImage": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
+      "author": "Arif Hasan (Audio Engineer)",
+      "category": "Audio",
+      "tags": [
+        "Headphones",
+        "ANC",
+        "Sony XM5",
+        "Buying Guide"
+      ],
+      "readTime": "5 min read",
+      "status": "published",
+      "publishedAt": "2026-09-05T10:00:00.000Z",
+      "seo": {
+        "title": "Best Noise Canceling Headphones Buying Guide in Bangladesh",
+        "metaDescription": "Find the top ANC headphones for traffic and work. Discover how Sony XM5 and Bose fare in real-world testing.",
+        "focusKeyword": "best anc headphones bd",
+        "secondaryKeywords": [
+          "noise canceling headphones dhaka",
+          "sony xm5 review bd"
+        ],
+        "slug": "best-active-noise-canceling-headphones-guide",
+        "robots": "index,follow"
+      }
+    }
+  ],
+  "cmsPages": [
+    {
+      "id": "page-terms",
+      "slug": "terms-and-conditions",
+      "title": "Terms & Conditions",
+      "content": "# Terms & Conditions\n\nWelcome to SuzitMart. By accessing our platform, you agree to comply with our conditions.",
+      "status": "published",
+      "updatedAt": "2026-09-14T17:49:16.668Z"
+    },
+    {
+      "id": "page-privacy",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "content": "# Privacy Policy\n\nYour personal data security is our top priority. We do not sell your personal data.",
+      "status": "published",
+      "updatedAt": "2026-09-14T17:49:16.669Z"
+    }
+  ],
+  "mediaLibrary": [
+    {
+      "id": "med-1",
+      "name": "iPhone 16 Pro Max Desert Titanium Hero",
+      "url": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=80",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 345000,
+      "altText": "Apple iPhone 16 Pro Max in Desert Titanium resting on dark architectural slate",
+      "createdAt": "2026-09-01T10:00:00.000Z"
+    },
+    {
+      "id": "med-2",
+      "name": "Sony WH-1000XM5 Studio Lighting",
+      "url": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=80",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 412000,
+      "altText": "Sony WH-1000XM5 high fidelity wireless headphones displayed on studio pedestal",
+      "createdAt": "2026-09-01T10:00:00.000Z"
+    }
+  ],
+  "redirects": [
+    {
+      "id": "red-1",
+      "fromPath": "/iphone-16-pro",
+      "toPath": "/product/apple-iphone-16-pro-max",
+      "statusCode": 301,
+      "isActive": true,
+      "createdAt": "2026-09-01T10:00:00.000Z"
+    },
+    {
+      "id": "red-2",
+      "fromPath": "/sony-headphones",
+      "toPath": "/product/sony-wh-1000xm5-headphones",
+      "statusCode": 301,
+      "isActive": true,
+      "createdAt": "2026-09-01T10:00:00.000Z"
+    }
+  ],
+  "supportTickets": [],
+  "supportContact": {
+    "hotline": "09612-345678",
+    "whatsappNumber": "+8801700123456",
+    "messengerUrl": "https://m.me/suzitmart.bd",
+    "email": "support@suzitmart.com.bd",
+    "officeAddress": "Suzit Tower, Level 8, Gulshan 1, Dhaka - 1212, Bangladesh",
+    "businessHours": "Saturday – Thursday: 9:00 AM – 10:00 PM (Friday: 2:00 PM – 10:00 PM)"
+  },
+  "staffRoles": [
+    {
+      "id": "role-superadmin",
+      "name": "Super Admin",
+      "description": "Complete unrestricted access across all business modules, system configs, staff and security logs.",
+      "isSystem": true,
+      "permissions": [
+        "products.view",
+        "products.create",
+        "products.edit",
+        "products.delete",
+        "products.price",
+        "products.inventory",
+        "products.seo",
+        "orders.view",
+        "orders.edit",
+        "orders.status",
+        "orders.refund",
+        "customers.view",
+        "customers.edit",
+        "cms.homepage",
+        "cms.banners",
+        "cms.pages",
+        "cms.blog",
+        "cms.media",
+        "seo.manage",
+        "courier.manage",
+        "rewards.manage",
+        "support.manage",
+        "settings.manage",
+        "staff.manage"
+      ]
+    },
+    {
+      "id": "role-prod-mod",
+      "name": "Product Moderator",
+      "description": "Manage catalog, categories, brands, variants, inventory, and product SEO.",
+      "isSystem": true,
+      "permissions": [
+        "products.view",
+        "products.create",
+        "products.edit",
+        "products.price",
+        "products.inventory",
+        "products.seo",
+        "cms.media"
+      ]
+    },
+    {
+      "id": "role-order-mod",
+      "name": "Order Moderator",
+      "description": "View orders, process packing, update courier consignment, dispatch deliveries, and issue refunds.",
+      "isSystem": true,
+      "permissions": [
+        "orders.view",
+        "orders.edit",
+        "orders.status",
+        "orders.refund",
+        "courier.manage",
+        "customers.view"
+      ]
+    },
+    {
+      "id": "role-support-mod",
+      "name": "Support Moderator",
+      "description": "Manage customer tickets, live chat, customer details, and order tracking lookups.",
+      "isSystem": true,
+      "permissions": [
+        "support.manage",
+        "orders.view",
+        "customers.view"
+      ]
+    },
+    {
+      "id": "role-seo-mod",
+      "name": "SEO Moderator",
+      "description": "Manage dynamic meta tags, sitemaps, robots.txt, 301 redirects, and content indexing audits.",
+      "isSystem": true,
+      "permissions": [
+        "seo.manage",
+        "products.seo",
+        "cms.blog",
+        "cms.pages"
+      ]
+    }
+  ],
+  "staffUsers": [
+    {
+      "id": "mod-1",
+      "name": "Executive SuperAdmin",
+      "email": "admin@suzitmart.com.bd",
+      "phone": "01700000000",
+      "roleId": "role-superadmin",
+      "roleName": "Super Admin",
+      "isActive": true,
+      "lastLogin": "2026-09-12T20:15:00.000Z",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "mod-2",
+      "name": "Nayeem Hasan (Catalog)",
+      "email": "nayeem@suzitmart.com.bd",
+      "phone": "01711998877",
+      "roleId": "role-prod-mod",
+      "roleName": "Product Moderator",
+      "isActive": true,
+      "lastLogin": "2026-09-12T18:00:00.000Z",
+      "createdAt": "2026-03-15T00:00:00.000Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cust-1795667781651",
+      "name": "Other User",
+      "phone": "01712345678",
+      "rewardPoints": 100,
+      "tier": "Bronze",
+      "totalSpent": 0,
+      "wishlistProductIds": [],
+      "createdAt": "2026-11-26T04:36:21.651Z"
+    },
+    {
+      "id": "cust-1795587167777",
+      "name": "Live Checkout Test",
+      "phone": "01799887766",
+      "rewardPoints": 108,
+      "tier": "Bronze",
+      "totalSpent": 0,
+      "wishlistProductIds": [],
+      "createdAt": "2026-11-25T06:12:47.777Z"
+    },
+    {
+      "id": "cust-1789309592453",
+      "name": "Suzit",
+      "phone": "01302906374",
+      "email": "suzitsar27@gmail.com",
+      "tier": "gold",
+      "rewardPoints": 25998,
+      "wishlist": [],
+      "createdAt": "2026-09-13T14:26:32.453Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "log-1796617490658",
+      "timestamp": "2026-12-07T04:24:50.658Z",
+      "actor": {
+        "id": "admin",
+        "name": "Test Superadmin",
+        "role": "Admin"
+      },
+      "action": "Created Landing Page: Pro Watch ৳3,200",
+      "module": "CMS",
+      "details": "URL: /lp/e2e-code-page-1796617490649 · Status: published",
+      "severity": "info"
+    },
+    {
+      "id": "log-1796617348829",
+      "timestamp": "2026-12-07T04:22:28.829Z",
+      "actor": {
+        "id": "admin",
+        "name": "Test Superadmin",
+        "role": "Admin"
+      },
+      "action": "Created Landing Page: Code Test Offer",
+      "module": "CMS",
+      "details": "URL: /lp/e2e-code-test-1796617348713 · Status: published",
+      "severity": "info"
+    },
+    {
+      "id": "log-1789408588134",
+      "timestamp": "2026-09-14T17:56:28.134Z",
+      "actor": {
+        "id": "admin",
+        "name": "Tanvir Ahmed (Super Admin)",
+        "role": "Staff"
+      },
+      "action": "Updated Product: Apple MacBook Air 15\" (M3 Chip, 16GB Unified Memory) (SKU: APL-MBA15-M3-512)",
+      "module": "Products",
+      "details": "Price: ৳188000, Sale: ৳178990, Stock: 7",
+      "severity": "info"
+    },
+    {
+      "id": "aud-1789312806170-899",
+      "action": "Courier API Error",
+      "module": "Fulfillment",
+      "actor": "Tanvir Ahmed (Super Admin)",
+      "details": "Failed to dispatch Order ORD-9821 to Steadfast Courier: Steadfast Courier API failed: fetch failed",
+      "timestamp": "2026-09-13T15:20:06.170Z"
+    },
+    {
+      "id": "aud-1789310448648-28",
+      "action": "Courier Config Updated",
+      "module": "Logistics",
+      "actor": "Tanvir Ahmed (Super Admin)",
+      "details": "Updated settings for courier Steadfast Courier",
+      "timestamp": "2026-09-13T14:40:48.648Z"
+    },
+    {
+      "id": "aud-1789309592454-435",
+      "action": "Order Placed",
+      "module": "Orders",
+      "actor": "01302906374",
+      "details": "New order ORD-6742 placed for ৳259980. Customer earned 25998 reward points.",
+      "timestamp": "2026-09-13T14:26:32.454Z"
+    },
+    {
+      "id": "aud-1789305718361-908",
+      "action": "Courier Status Transition",
+      "module": "Fulfillment",
+      "actor": "Steadfast Courier",
+      "details": "Order ORD-9821 transitioned to out_for_delivery",
+      "timestamp": "2026-09-13T13:21:58.361Z"
+    },
+    {
+      "id": "aud-1789305713355-451",
+      "action": "Courier Status Transition",
+      "module": "Fulfillment",
+      "actor": "Steadfast Courier",
+      "details": "Order ORD-9821 transitioned to delivered",
+      "timestamp": "2026-09-13T13:21:53.355Z"
+    },
+    {
+      "id": "aud-101",
+      "action": "Price Update",
+      "module": "Products",
+      "actor": "admin@suzitmart.com.bd",
+      "details": "Updated salePrice for iPhone 16 Pro Max from ৳162,000 to ৳159,990",
+      "timestamp": "2026-09-12T08:00:00.000Z"
+    },
+    {
+      "id": "aud-102",
+      "action": "Delivery Charge Verification",
+      "module": "Shipping Settings",
+      "actor": "admin@suzitmart.com.bd",
+      "details": "Verified Dhaka standard rate at ৳80 and Outside Dhaka at ৳130",
+      "timestamp": "2026-09-12T09:00:00.000Z"
+    }
+  ],
+  "liveChatMessages": [
+    {
+      "sender": "customer",
+      "senderName": "Customer",
+      "text": "hi",
+      "id": "chat-1789409142464",
+      "timestamp": "2026-09-14T18:05:42.464Z"
+    },
+    {
+      "sender": "bot",
+      "senderName": "Suzit AI Assistant",
+      "text": "Here are matching products from our authentic catalog:\n- **Apple iPhone 16 Pro Max (A18 Pro, Camera Control)** — ৳159990 (13 units available in stock, Official Warranty)\n- **Samsung Galaxy S24 Ultra 5G (Galaxy AI, S-Pen)** — ৳139990 (9 units available in stock, Official Warranty)\n- **Apple MacBook Air 15\" (M3 Chip, 16GB Unified Memory)** — ৳178990 (7 units available in stock, Official Warranty)\nWould you like more specifications or variant details for any of these?",
+      "toolsUsed": [
+        "getProduct"
+      ],
+      "id": "chat-1789409142464",
+      "timestamp": "2026-09-14T18:05:42.464Z"
+    },
+    {
+      "sender": "customer",
+      "senderName": "Customer",
+      "text": "bangal bolo",
+      "id": "chat-1789409163300",
+      "timestamp": "2026-09-14T18:06:03.300Z"
+    },
+    {
+      "sender": "bot",
+      "senderName": "Suzit AI Assistant",
+      "text": "Hello! I am your SuzitMart Assistant. I can check **product prices & stock**, provide **live parcel delivery tracking**, explain **shipping charges (৳80 in Dhaka / ৳130 outside)**, check your **loyalty points**, or connect you with our **live human support team**.",
+      "toolsUsed": [],
+      "id": "chat-1789409163300",
+      "timestamp": "2026-09-14T18:06:03.300Z"
+    },
+    {
+      "sender": "customer",
+      "senderName": "Customer",
+      "text": "kemon aco",
+      "id": "chat-1789409196517",
+      "timestamp": "2026-09-14T18:06:36.517Z"
+    },
+    {
+      "sender": "bot",
+      "senderName": "Suzit AI Assistant",
+      "text": "Hello! I am your SuzitMart Assistant. I can check **product prices & stock**, provide **live parcel delivery tracking**, explain **shipping charges (৳80 in Dhaka / ৳130 outside)**, check your **loyalty points**, or connect you with our **live human support team**.",
+      "toolsUsed": [],
+      "id": "chat-1789409196517",
+      "timestamp": "2026-09-14T18:06:36.517Z"
+    },
+    {
+      "sender": "customer",
+      "senderName": "Customer",
+      "text": "product delevary koto charge",
+      "id": "chat-1789409225714",
+      "timestamp": "2026-09-14T18:07:05.714Z"
+    },
+    {
+      "sender": "bot",
+      "senderName": "Suzit AI Assistant",
+      "text": "Hello! I am your SuzitMart Assistant. I can check **product prices & stock**, provide **live parcel delivery tracking**, explain **shipping charges (৳80 in Dhaka / ৳130 outside)**, check your **loyalty points**, or connect you with our **live human support team**.",
+      "toolsUsed": [],
+      "id": "chat-1789409225714",
+      "timestamp": "2026-09-14T18:07:05.714Z"
+    }
+  ],
+  "steadfastWebhookLogs": [],
+  "cartAbandonments": [
+    {
+      "id": "abn-1795531379547-5",
+      "customerName": "Verify Guest",
+      "customerPhone": "01700009988",
+      "address": "Dhanmondi",
+      "area": "Dhanmondi",
+      "isDhaka": true,
+      "items": [
+        {
+          "productId": "prod-iphone16pm",
+          "productName": "Apple iPhone 16 Pro Max (A18 Pro, Camera Control)",
+          "price": 159990,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80"
+        }
+      ],
+      "subtotal": 159990,
+      "customerIp": "127.0.0.1",
+      "status": "pending",
+      "createdAt": "2026-11-24T14:42:59.547Z",
+      "updatedAt": "2026-11-24T14:42:59.547Z"
+    }
+  ],
+  "metaPixelSettings": {
+    "enabled": false,
+    "pixelId": "",
+    "additionalPixelIds": [],
+    "capiEnabled": true,
+    "capiAccessToken": "",
+    "testEventCode": "",
+    "domainVerificationCode": "",
+    "apiVersion": "v21.0",
+    "advancedMatchingEnabled": true,
+    "autoConfigEnabled": true,
+    "deduplicationEnabled": true,
+    "captureFbpFbcCookies": true,
+    "captureUtmParams": true,
+    "events": {
+      "pageView": true,
+      "viewContent": true,
+      "search": true,
+      "addToCart": true,
+      "initiateCheckout": true,
+      "addPaymentInfo": true,
+      "purchase": true,
+      "lead": true
+    },
+    "currency": "BDT",
+    "purchaseValueMode": "total",
+    "firePurchaseOnStatus": "order_created",
+    "capiSendOnManualOrders": true,
+    "contentIdFormat": "id",
+    "catalogPrefix": "",
+    "usdToBdtRate": 122,
+    "targetRoas": 3,
+    "targetCpaBdt": 250,
+    "estimatedCogsPercent": 55
+  },
+  "metaPixelEventLogs": [],
+  "metaAdSpendEntries": [],
+  "googleAnalyticsSettings": {
+    "enabled": false,
+    "measurementId": "",
+    "gtmContainerId": "",
+    "mpEnabled": true,
+    "mpApiSecret": "",
+    "propertyId": "",
+    "debugMode": false,
+    "enhancedEcommerce": true,
+    "anonymizeIp": true,
+    "gscEnabled": true,
+    "gscVerificationCode": "",
+    "gscSiteUrl": "",
+    "canonicalBaseUrl": "",
+    "robotsMode": "standard",
+    "customRobotsTxt": "",
+    "structuredDataProduct": true,
+    "structuredDataOrg": true,
+    "serviceAccountJson": "",
+    "serviceAccountEmail": "",
+    "events": {
+      "pageView": true,
+      "viewItem": true,
+      "search": true,
+      "addToCart": true,
+      "beginCheckout": true,
+      "addPaymentInfo": true,
+      "purchase": true,
+      "generateLead": true,
+      "scrollDepth": true
+    },
+    "currency": "BDT",
+    "targetConversionRate": 2.5,
+    "targetOrganicSharePct": 35
+  },
+  "googleTelemetryLogs": [],
+  "gscQuerySnapshots": [],
+  "landingPages": [
+    {
+      "id": "lp-1796617490658-nwy5",
+      "slug": "e2e-code-page-1796617490649",
+      "status": "published",
+      "title": "Pro Watch ৳3,200",
+      "aiPrompt": "Build landing page from uploaded code files (index.html, style.css)",
+      "language": "bilingual",
+      "theme": "daraz",
+      "renderMode": "custom_code",
+      "customHtml": "<style>\nmain { background: #111; color: #fff; }\n</style>\n<!doctype html><html>\n<head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /></head><body><main><h1>Pro Watch ৳3,200</h1><a href=\"#lp-order-form\">X</a><a href=\"#order\">Buy Now</a></main>\n<script data-sz-lp-bridge=\"1\">\n(function(){\n  function postH(){\n    try{\n      var h=Math.max(document.documentElement?document.documentElement.scrollHeight:0,document.body?document.body.scrollHeight:0,420);\n      window.parent.postMessage({type:'SZ_LP_HEIGHT',height:Math.min(20000,h)},'*');\n    }catch(e){}\n  }\n  window.addEventListener('load',postH);\n  window.addEventListener('resize',postH);\n  if(typeof ResizeObserver!=='undefined'){try{new ResizeObserver(postH).observe(document.documentElement||document.body);}catch(e){}}\n  setTimeout(postH,120);setTimeout(postH,500);setTimeout(postH,1400);\n  document.addEventListener('click',function(ev){\n    var el=ev.target&&ev.target.closest?ev.target.closest('a,button'):null;\n    if(!el)return;\n    var href=(el.getAttribute('href')||'').trim().toLowerCase();\n    var txt=(el.textContent||'').trim().toLowerCase();\n    var isOrderHref=href==='#order'||href==='#checkout'||href==='#lp-order-form'||href==='#buy'||el.hasAttribute('data-order');\n    var isBtnOrder=el.tagName==='BUTTON'&&el.type!=='submit'&&!el.onclick&&/order|buy now|shop now|claim|অর্ডার|কিনুন/.test(txt);\n    if(isOrderHref||isBtnOrder){\n      ev.preventDefault();\n      window.parent.postMessage({type:'SZ_LP_SCROLL_ORDER'},'*');\n    }\n  });\n})();\n</script>\n</body></html>",
+      "showNativeOrderForm": true,
+      "sourceFiles": [
+        {
+          "name": "index.html",
+          "language": "html",
+          "size": 142
+        },
+        {
+          "name": "style.css",
+          "language": "css",
+          "size": 39
+        }
+      ],
+      "productName": "Pro Watch ৳3,200",
+      "productImage": "/assets/images/lp_studio_flagship_hero.jpg",
+      "galleryImages": [
+        "/assets/images/lp_studio_flagship_hero.jpg",
+        "/assets/images/lp_studio_lifestyle_banner.jpg",
+        "/assets/images/lp_studio_gadget_detail.jpg",
+        "/assets/images/lp_studio_box_kit.jpg"
+      ],
+      "galleryCaptions": [],
+      "price": 3200,
+      "sku": "LP-90639",
+      "heroEyebrow": "Featured Edition",
+      "heroHeadline": "Pro Watch ৳3,200",
+      "heroSubheadline": "",
+      "primaryCtaLabel": "Order Now with COD",
+      "offerNotice": "Cash on Delivery · 7-Day Replacement Warranty",
+      "flashCountdownHours": 16,
+      "heroSlides": [],
+      "pricingTiers": [
+        {
+          "id": "tier-1",
+          "name": "Single Starter Pack",
+          "quantity": 1,
+          "price": 3200,
+          "badgeText": "Single Unit",
+          "shippingLabel": "Dhaka ৳80 · Outside ৳130",
+          "features": [
+            "1x Official Sealed Unit",
+            "7-Day Replacement Warranty",
+            "Open-box COD verification"
+          ],
+          "isPopular": false
+        },
+        {
+          "id": "tier-2",
+          "name": "Duo Combo Offer",
+          "quantity": 2,
+          "price": 5888,
+          "compareAtPrice": 6400,
+          "badgeText": "Most Popular",
+          "shippingLabel": "Free Nationwide Delivery",
+          "features": [
+            "2x Official Sealed Units",
+            "8% Instant Combo Savings",
+            "Priority Same-Day Dhaka Dispatch"
+          ],
+          "isPopular": true
+        },
+        {
+          "id": "tier-3",
+          "name": "Family / Gift 3-Pack",
+          "quantity": 3,
+          "price": 8256,
+          "compareAtPrice": 9600,
+          "badgeText": "Max Savings",
+          "shippingLabel": "Free VIP Courier",
+          "features": [
+            "3x Official Sealed Units",
+            "14% Maximum Bundle Discount",
+            "Dedicated Support & Priority Warranty"
+          ],
+          "isPopular": false
+        }
+      ],
+      "proofMetrics": [],
+      "capabilities": [],
+      "comparisonPoints": [],
+      "testimonials": [],
+      "faqs": [],
+      "seo": {
+        "title": "Pro Watch ৳3,200 | SuzitMart",
+        "description": "Pro Watch ৳3,200",
+        "ogImage": "/assets/images/lp_studio_flagship_hero.jpg"
+      },
+      "viewsCount": 1,
+      "ordersCount": 0,
+      "revenueTotal": 0,
+      "generatedByAi": true,
+      "aiModel": "direct-html-assembler",
+      "createdAt": "2026-12-07T04:24:50.658Z",
+      "updatedAt": "2026-12-07T04:24:50.658Z"
+    },
+    {
+      "id": "lp-1796617348829-sdtg",
+      "slug": "e2e-code-test-1796617348713",
+      "status": "published",
+      "title": "Code Test Offer",
+      "aiPrompt": "",
+      "language": "en",
+      "theme": "daraz",
+      "renderMode": "custom_code",
+      "customHtml": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>Landing Page</title>\n<script src=\"https://cdn.tailwindcss.com\"></script>\n</head>\n<body class=\"bg-white text-zinc-900 antialiased\">\n<section><h1>Smart Bass Earbuds</h1><a href=\"#lp-order-form\">Bad</a><a href=\"#order\">Order</a></section>\n<script data-sz-lp-bridge=\"1\">\n(function(){\n  function postH(){\n    try{\n      var h=Math.max(document.documentElement?document.documentElement.scrollHeight:0,document.body?document.body.scrollHeight:0,420);\n      window.parent.postMessage({type:'SZ_LP_HEIGHT',height:Math.min(20000,h)},'*');\n    }catch(e){}\n  }\n  window.addEventListener('load',postH);\n  window.addEventListener('resize',postH);\n  if(typeof ResizeObserver!=='undefined'){try{new ResizeObserver(postH).observe(document.documentElement||document.body);}catch(e){}}\n  setTimeout(postH,120);setTimeout(postH,500);setTimeout(postH,1400);\n  document.addEventListener('click',function(ev){\n    var el=ev.target&&ev.target.closest?ev.target.closest('a,button'):null;\n    if(!el)return;\n    var href=(el.getAttribute('href')||'').trim().toLowerCase();\n    var txt=(el.textContent||'').trim().toLowerCase();\n    var isOrderHref=href==='#order'||href==='#checkout'||href==='#lp-order-form'||href==='#buy'||el.hasAttribute('data-order');\n    var isBtnOrder=el.tagName==='BUTTON'&&el.type!=='submit'&&!el.onclick&&/order|buy now|shop now|claim|অর্ডার|কিনুন/.test(txt);\n    if(isOrderHref||isBtnOrder){\n      ev.preventDefault();\n      window.parent.postMessage({type:'SZ_LP_SCROLL_ORDER'},'*');\n    }\n  });\n})();\n</script>\n</body>\n</html>",
+      "showNativeOrderForm": true,
+      "sourceFiles": [
+        {
+          "name": "hero.html",
+          "language": "html",
+          "size": 70
+        }
+      ],
+      "productName": "Smart Bass Earbuds",
+      "productImage": "/assets/images/lp_studio_flagship_hero.jpg",
+      "galleryImages": [
+        "/assets/images/lp_studio_flagship_hero.jpg"
+      ],
+      "galleryCaptions": [],
+      "price": 1990,
+      "sku": "",
+      "heroEyebrow": "Featured SuzitMart Release",
+      "heroHeadline": "Smart Bass Earbuds",
+      "heroSubheadline": "",
+      "primaryCtaLabel": "Order Now with Cash on Delivery",
+      "offerNotice": "Dhaka 24h Express Dispatch · 7-Day Replacement Warranty",
+      "flashCountdownHours": 14,
+      "heroSlides": [],
+      "pricingTiers": [],
+      "proofMetrics": [],
+      "capabilities": [],
+      "comparisonPoints": [],
+      "testimonials": [],
+      "faqs": [],
+      "seo": {
+        "title": "Smart Bass Earbuds | SuzitMart",
+        "description": "",
+        "ogImage": "/assets/images/lp_studio_flagship_hero.jpg"
+      },
+      "viewsCount": 1,
+      "ordersCount": 0,
+      "revenueTotal": 0,
+      "generatedByAi": false,
+      "createdAt": "2026-12-07T04:22:28.829Z",
+      "updatedAt": "2026-12-07T04:22:28.829Z"
+    },
+    {
+      "id": "lp-starter-xm5",
+      "slug": "sony-wh-1000xm5-offer",
+      "status": "published",
+      "title": "Sony WH-1000XM5 Studio Launch Funnel",
+      "aiPrompt": "Launch high-converting flagship audio landing page for Sony WH-1000XM5 with Dhaka 24h COD offer",
+      "language": "en",
+      "theme": "obsidian",
+      "linkedProductId": "prod-1",
+      "productName": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+      "productImage": "/assets/images/lp_studio_flagship_hero.jpg",
+      "galleryImages": [
+        "/assets/images/lp_studio_flagship_hero.jpg",
+        "/assets/images/lp_studio_lifestyle_banner.jpg",
+        "/assets/images/lp_studio_gadget_detail.jpg",
+        "/assets/images/lp_studio_box_kit.jpg"
+      ],
+      "galleryCaptions": [
+        "Studio Matte Black Acoustics & Soft-Fit Headband",
+        "Built for Urban Commutes & Quiet Deep-Work Sessions",
+        "Precision Multi-Mic Array & USB-C Fast Charging",
+        "Factory Sealed Retail Box & Carrying Hard Case Included"
+      ],
+      "price": 34990,
+      "compareAtPrice": 38500,
+      "sku": "SNY-WH-XM5-01",
+      "heroEyebrow": "Authentic Flagship Audio · Official Warranty",
+      "heroHeadline": "Silence city traffic and hear every studio detail.",
+      "heroSubheadline": "Dual-processor noise cancellation with 8 beam-forming microphones, 30-hour battery endurance, and sealed 7-day replacement guarantee across Bangladesh.",
+      "primaryCtaLabel": "Order Now with Cash on Delivery",
+      "offerNotice": "12–24 hour express dispatch inside Dhaka (৳80) · 48–72 hours nationwide (৳130) · Inspect before payment.",
+      "flashCountdownHours": 14,
+      "heroSlides": [
+        {
+          "badgeText": "Flagship Offer · Save ৳3,510",
+          "headline": "Silence city traffic and hear every studio detail.",
+          "subheadline": "Dual QN1 + V1 ANC processors, 8 microphones, 30-hour battery & sealed Dhaka COD delivery.",
+          "imageUrl": "/assets/images/lp_studio_flagship_hero.jpg",
+          "ctaLabel": "Order Now with COD",
+          "highlightNote": "Dhaka 24h Express · Open-Box Check Available"
+        },
+        {
+          "badgeText": "Work & Travel Ready",
+          "headline": "Zero fatigue across 8-hour workdays & flights.",
+          "subheadline": "Seamless dual-device Bluetooth 5.2 switching between MacBook, Windows, and Android/iOS.",
+          "imageUrl": "/assets/images/lp_studio_lifestyle_banner.jpg",
+          "ctaLabel": "Claim Today’s Offer",
+          "highlightNote": "Free Delivery on Orders Above ৳50,000"
+        },
+        {
+          "badgeText": "Full Sealed Box & Warranty",
+          "headline": "7-day instant replacement + carrying case inside.",
+          "subheadline": "Every unit ships with factory retail seal, USB-C PD cable, hard carry case, and SuzitMart warranty.",
+          "imageUrl": "/assets/images/lp_studio_box_kit.jpg",
+          "ctaLabel": "Select Your Pack Below",
+          "highlightNote": "Pay via COD, bKash, Nagad, or Card"
+        }
+      ],
+      "pricingTiers": [
+        {
+          "id": "tier-xm5-single",
+          "name": "Single Flagship Edition",
+          "quantity": 1,
+          "price": 34990,
+          "compareAtPrice": 38500,
+          "badgeText": "Standard Offer",
+          "shippingLabel": "Dhaka ৳80 · Nationwide ৳130",
+          "features": [
+            "1x Sealed Sony WH-1000XM5 Unit",
+            "Official Hard Case & USB-C Cable",
+            "7-Day Instant Replacement Warranty"
+          ],
+          "isPopular": false
+        },
+        {
+          "id": "tier-xm5-duo",
+          "name": "Studio Duo Combo Pack",
+          "quantity": 2,
+          "price": 65990,
+          "compareAtPrice": 77000,
+          "badgeText": "Most Popular · Save ৳11,010",
+          "shippingLabel": "Free Nationwide Express Delivery",
+          "features": [
+            "2x Sealed Sony WH-1000XM5 Units",
+            "Free Same-Day Dhaka Courier",
+            "Priority Corporate Invoice & Warranty"
+          ],
+          "isPopular": true
+        },
+        {
+          "id": "tier-xm5-team",
+          "name": "Executive 3-Unit Bundle",
+          "quantity": 3,
+          "price": 94990,
+          "compareAtPrice": 115500,
+          "badgeText": "Best Value Bundle",
+          "shippingLabel": "Free VIP Dedicated Delivery",
+          "features": [
+            "3x Sealed Sony WH-1000XM5 Units",
+            "Maximum 18% Volume Discount",
+            "Dedicated Account Manager Support"
+          ],
+          "isPopular": false
+        }
+      ],
+      "proofMetrics": [
+        {
+          "value": "8 Mics",
+          "label": "Adaptive ANC Array",
+          "context": "Dual QN1 + V1 processors tune in real time"
+        },
+        {
+          "value": "30 Hours",
+          "label": "Continuous Playback",
+          "context": "3 min USB-C PD charge adds 3 hours"
+        },
+        {
+          "value": "24 Hours",
+          "label": "Dhaka Express Dispatch",
+          "context": "Cash on Delivery with open-box inspection"
+        },
+        {
+          "value": "৳3,510",
+          "label": "Direct Launch Savings",
+          "context": "Includes official warranty & serialized seal"
+        }
+      ],
+      "capabilities": [
+        {
+          "number": "01",
+          "title": "Multi-Microphone Noise Isolation",
+          "summary": "Four microphones per earcup isolate city traffic, office chatter, and cabin hum before audio reaches your ears."
+        },
+        {
+          "number": "02",
+          "title": "Crystal-Clear Voice Calls Anywhere",
+          "summary": "AI-trained precise voice pickup filters wind and street noise so callers hear only your natural voice."
+        },
+        {
+          "number": "03",
+          "title": "Multipoint Bluetooth 5.2 Switching",
+          "summary": "Stay paired to your laptop and smartphone simultaneously with instant call handoff and LDAC hi-res audio."
+        },
+        {
+          "number": "04",
+          "title": "Featherweight All-Day Acoustic Fit",
+          "summary": "Stepless slider adjustment and soft-fit synthetic leather distribute pressure evenly over multi-hour work sessions."
+        }
+      ],
+      "comparisonPoints": [
+        {
+          "feature": "Noise Cancellation Processors",
+          "standardOption": "Single entry DSP chip",
+          "thisItem": "Dual V1 + QN1 HD Processors"
+        },
+        {
+          "feature": "Battery Endurance (ANC On)",
+          "standardOption": "15–18 hours average",
+          "thisItem": "Up to 30 hours verified"
+        },
+        {
+          "feature": "Dhaka Authenticity & Warranty",
+          "standardOption": "Unverified grey-market box",
+          "thisItem": "Serialized seal + 7-day replacement"
+        },
+        {
+          "feature": "Delivery & Payment Safety",
+          "standardOption": "Prepayment required",
+          "thisItem": "Pay Cash / bKash after parcel check"
+        }
+      ],
+      "testimonials": [
+        {
+          "name": "Tanvir Rahman",
+          "roleLocation": "Product Designer, Gulshan 2, Dhaka",
+          "quote": "Ordered at 11 AM and received the sealed box by evening via Steadfast rider. ANC completely blocks generator noise while editing.",
+          "outcome": "Same-day COD delivery · Verified Serial"
+        },
+        {
+          "name": "Nusrat Jahan",
+          "roleLocation": "Software Engineer, Uttara, Dhaka",
+          "quote": "Call clarity during team standups in traffic is night-and-day compared to regular earbuds. Comfort lasts a full workday.",
+          "outcome": "Daily WFH & Commute Use"
+        },
+        {
+          "name": "Mahmudul Hasan",
+          "roleLocation": "Architect, Nasirabad, Chattogram",
+          "quote": "Delivered within 48 hours outside Dhaka in factory condition. Multi-device switching between MacBook and iPhone works seamlessly.",
+          "outcome": "48h Nationwide Delivery"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is the unit factory-sealed and verifiable?",
+          "answer": "Yes. Every flagship audio unit ships with its original serialized retail box and SuzitMart warranty invoice."
+        },
+        {
+          "question": "Can I pay Cash on Delivery (COD)?",
+          "answer": "Yes, pay in cash upon delivery inside Dhaka (৳80) or nationwide (৳130), or pay instantly via bKash, Nagad, or Card."
+        },
+        {
+          "question": "How fast will I receive my order?",
+          "answer": "Inside Dhaka orders arrive within 12–24 hours; outside Dhaka orders deliver within 48–72 hours with live courier tracking."
+        },
+        {
+          "question": "What if there is a hardware issue after delivery?",
+          "answer": "You are covered by SuzitMart’s 7-day free replacement warranty plus official service support."
+        }
+      ],
+      "seo": {
+        "title": "Sony WH-1000XM5 Offer Bangladesh | Official COD Delivery | SuzitMart",
+        "description": "Order authentic Sony WH-1000XM5 Wireless ANC Headphones with 24-hour Dhaka Cash on Delivery and 7-day replacement warranty.",
+        "ogImage": "/assets/images/lp_studio_flagship_hero.jpg"
+      },
+      "viewsCount": 0,
+      "ordersCount": 0,
+      "revenueTotal": 0,
+      "generatedByAi": true,
+      "aiModel": "gemini-4-hydrogen",
+      "createdAt": "2026-12-07T04:22:28.387Z",
+      "updatedAt": "2026-12-07T04:22:28.387Z"
+    }
+  ],
+  "adminSessionVersion": 1,
+  "adminSessions": [
+    {
+      "idHash": "0f797f3c4f74bbfb3da27318b366c6c091b99e18899fedd5ae6d7086f279742a",
+      "roleType": "superadmin",
+      "userId": "super-1",
+      "name": "Test Superadmin",
+      "email": "admin@test.local",
+      "roleId": "superadmin",
+      "ver": 1,
+      "createdAt": "2026-12-07T04:24:50.542Z",
+      "expiresAt": "2027-01-06T04:24:50.542Z"
+    },
+    {
+      "idHash": "08888771c05de5200505a4ab7e8f8cac6bc55f9ebf62b19c450c4e44527faf54",
+      "roleType": "superadmin",
+      "userId": "super-1",
+      "name": "Test Superadmin",
+      "email": "admin@test.local",
+      "roleId": "superadmin",
+      "ver": 1,
+      "createdAt": "2026-12-07T04:22:28.711Z",
+      "expiresAt": "2027-01-06T04:22:28.711Z"
+    }
+  ]
+}

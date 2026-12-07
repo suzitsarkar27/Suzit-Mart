@@ -1,0 +1,6 @@
+{
+  "name": "SuzitMart",
+  "description": "SuzitMart - Production-grade full-stack e-commerce platform with dynamic CMS, live tracking, rewards, AI support, and complete SEO control.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
