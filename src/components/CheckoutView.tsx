@@ -810,3 +810,384 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
     </div>
   );
 };
+
+export interface ProductDirectCheckoutProps {
+  product: {
+    id: string;
+    name: string;
+    price: number;
+    image?: string;
+    sku?: string;
+  };
+  variant?: {
+    id: string;
+    name: string;
+    price: number;
+  };
+  quantity: number;
+  maxStock: number;
+  customer: any;
+  onOrderSuccess: (order: any, customer?: any) => void;
+}
+
+export const ProductDirectCheckout: React.FC<ProductDirectCheckoutProps> = ({
+  product,
+  variant,
+  quantity,
+  maxStock,
+  customer,
+  onOrderSuccess,
+}) => {
+  const firstAddr = customer?.addresses?.[0];
+  const [customerName, setCustomerName] = useState<string>(customer?.name || '');
+  const [customerPhone, setCustomerPhone] = useState<string>(customer?.phone || '');
+  const [address, setAddress] = useState<string>(firstAddr?.address || firstAddr?.street || '');
+  const [isDhaka, setIsDhaka] = useState<boolean>(
+    typeof firstAddr?.isDhaka === 'boolean' ? firstAddr.isDhaka : true
+  );
+  const [dhakaArea, setDhakaArea] = useState<string>(
+    firstAddr?.area ? String(firstAddr.area).toLowerCase() : 'dhanmondi'
+  );
+  const cachedShip = (globalThis as any).__SZ_FAST_CACHE__?.getSync?.('/api/shipping/settings') || null;
+  const [shippingSettings, setShippingSettings] = useState<ShippingSettingsPayload | null>(cachedShip);
+
+  const safeQty = Math.max(1, quantity || 1);
+  const unitPrice = variant?.price ?? product.price;
+  const initShipFee = isDhaka
+    ? (cachedShip?.dhakaCharge ?? 80)
+    : (cachedShip?.outsideDhakaCharge ?? 130);
+
+  const [subtotal, setSubtotal] = useState<number>(unitPrice * safeQty);
+  const [shippingFee, setShippingFee] = useState<number>(initShipFee);
+  const [finalTotal, setFinalTotal] = useState<number>(unitPrice * safeQty + initShipFee);
+
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
+
+  useEffect(() => {
+    api
+      .getShippingSettings()
+      .then((res: any) => {
+        const s = res?.settings || res;
+        if (s) {
+          setShippingSettings(s);
+          if (Array.isArray(s.dhakaAreas) && s.dhakaAreas.length > 0 && !firstAddr?.area) {
+            setDhakaArea(String(s.dhakaAreas[0].name || 'dhanmondi').toLowerCase());
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!customer) return;
+    if (customer.name) setCustomerName((prev) => prev || customer.name);
+    if (customer.phone) setCustomerPhone((prev) => prev || customer.phone);
+    const addr = customer.addresses?.[0];
+    if (addr) {
+      setAddress((prev) => prev || addr.address || addr.street || '');
+      if (typeof addr.isDhaka === 'boolean') setIsDhaka(addr.isDhaka);
+      if (addr.area) setDhakaArea(String(addr.area).toLowerCase());
+    }
+  }, [customer]);
+
+  useEffect(() => {
+    if (!product?.id) return;
+    setSubtotal(unitPrice * safeQty);
+    api
+      .calculateCart({
+        items: [
+          {
+            productId: product.id,
+            variantId: variant?.id,
+            quantity: safeQty,
+          },
+        ],
+        area: dhakaArea,
+        isDhaka,
+        customerPhone: customerPhone || undefined,
+      })
+      .then((res) => {
+        setSubtotal(res.subtotal);
+        setShippingFee(res.shippingFee);
+        setFinalTotal(res.finalTotal);
+      })
+      .catch(() => {});
+  }, [product.id, variant?.id, unitPrice, safeQty, isDhaka, dhakaArea, customerPhone]);
+
+  const handleSubmitShortOrder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage('');
+
+    if (maxStock <= 0) {
+      setErrorMessage('দুঃখিত, এই পণ্যটি বর্তমানে স্টকে নেই।');
+      return;
+    }
+
+    const cleanName = customerName.trim();
+    const cleanPhone = customerPhone.trim();
+    const cleanAddress = address.trim();
+
+    if (!cleanName || !cleanPhone || !cleanAddress) {
+      setErrorMessage('অনুগ্রহ করে আপনার নাম, মোবাইল নম্বর এবং ডেলিভারি ঠিকানা লিখুন।');
+      return;
+    }
+
+    const digitsOnly = cleanPhone.replace(/\D/g, '');
+    if (!/^01[3-9]\d{8}$/.test(digitsOnly.slice(-11))) {
+      setErrorMessage('সঠিক ১১ সংখ্যার মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)।');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const meta = (globalThis as any).__SZ_META__;
+      const ga = (globalThis as any).__SZ_GA__;
+      const metaEventId = meta?.generateMetaEventId?.('Purchase') || `pur_${Date.now()}`;
+      const attribution = meta?.captureAttributionFromLocation?.() || undefined;
+      const gaClientId = ga?.getOrCreateGaClientId?.() || undefined;
+
+      const payload = {
+        customerName: cleanName,
+        customerPhone: digitsOnly.slice(-11),
+        address: cleanAddress,
+        area: isDhaka ? dhakaArea : 'Outside Dhaka',
+        isDhaka,
+        items: [
+          {
+            productId: product.id,
+            variantId: variant?.id,
+            productName: product.name,
+            variantName: variant?.name,
+            price: unitPrice,
+            quantity: safeQty,
+            image: product.image,
+          },
+        ],
+        paymentMethod: 'cod',
+        attribution,
+        metaEventId,
+        gaClientId,
+      };
+
+      const res: any = await api.checkout(payload);
+      if (res?.success) {
+        meta
+          ?.trackMetaEvent?.(
+            'Purchase',
+            {
+              content_ids: [meta.buildMetaContentId({ productId: product.id, sku: product.sku })],
+              content_type: 'product',
+              value: res.order?.total || finalTotal,
+              currency: 'BDT',
+              num_items: safeQty,
+              order_id: res.order?.id,
+            },
+            {
+              fullName: cleanName,
+              phone: digitsOnly.slice(-11),
+              city: isDhaka ? 'Dhaka' : dhakaArea || 'Bangladesh',
+            },
+            res.order?.id,
+            metaEventId
+          )
+          .catch(() => {});
+        ga
+          ?.trackGaEvent?.('purchase', {
+            transaction_id: res.order?.id,
+            value: res.order?.total || finalTotal,
+            currency: 'BDT',
+            items: [
+              {
+                item_id: product.sku || product.id,
+                item_name: product.name,
+                price: unitPrice,
+                quantity: safeQty,
+              },
+            ],
+          })
+          .catch(() => {});
+
+        try {
+          localStorage.setItem('suzitmart_last_order_ts', String(Date.now()));
+          window.dispatchEvent(new CustomEvent('suzitmart-order-created', { detail: res.order }));
+        } catch {
+          // ignore storage errors
+        }
+        onOrderSuccess(res.order, res.customer);
+      } else {
+        setErrorMessage(res?.error || 'অর্ডার সম্পন্ন করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।');
+      }
+    } catch (err: any) {
+      setErrorMessage(err?.message || 'অর্ডার সাবমিট করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const dhakaFeeLabel = shippingSettings?.dhakaCharge ?? 80;
+  const outsideFeeLabel = shippingSettings?.outsideDhakaCharge ?? 130;
+
+  return (
+    <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl space-y-3 text-xs">
+      <div className="flex items-center justify-between gap-2 pb-2 border-b border-emerald-200/80">
+        <div>
+          <h3 className="text-sm font-bold text-emerald-950">
+            সরাসরি অর্ডার করুন (বাংলা শর্ট ফর্ম)
+          </h3>
+          <p className="text-[11px] text-emerald-800/80 mt-0.5">
+            ক্যাশ অন ডেলিভারি · ইমেইল ছাড়াই দ্রুত অর্ডার
+          </p>
+        </div>
+        <span className="text-emerald-900 font-extrabold text-sm font-mono tabular-nums shrink-0">
+          ৳{finalTotal.toLocaleString()}
+        </span>
+      </div>
+
+      {errorMessage && (
+        <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-lg text-xs font-medium flex items-start gap-1.5">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{errorMessage}</span>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmitShortOrder} className="space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label className="block text-xs font-semibold text-zinc-800 mb-1">
+              আপনার নাম *
+            </label>
+            <input
+              type="text"
+              required
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder="আপনার পূর্ণ নাম লিখুন"
+              className="w-full min-h-[42px] px-3 py-2 bg-white border border-zinc-200 rounded-lg text-xs sm:text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-zinc-800 mb-1">
+              মোবাইল নম্বর *
+            </label>
+            <input
+              type="tel"
+              inputMode="tel"
+              required
+              value={customerPhone}
+              onChange={(e) => setCustomerPhone(e.target.value)}
+              placeholder="017XXXXXXXX"
+              className="w-full min-h-[42px] px-3 py-2 bg-white border border-zinc-200 rounded-lg text-xs sm:text-sm font-mono tabular-nums text-zinc-900 focus:border-zinc-900 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <label className="text-xs font-semibold text-zinc-800">ডেলিভারি এলাকা *</label>
+            <span className="text-[11px] font-bold text-emerald-800 font-mono tabular-nums">
+              ডেলিভারি চার্জ: {shippingFee === 0 ? 'ফ্রি' : `৳${shippingFee}`}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setIsDhaka(true)}
+              className={`min-h-[46px] px-3 py-2 rounded-lg border text-left transition-colors cursor-pointer ${
+                isDhaka
+                  ? 'border-zinc-900 bg-white text-zinc-900 shadow-xs'
+                  : 'border-zinc-200 bg-white/70 text-zinc-700 hover:bg-white'
+              }`}
+            >
+              <div className="text-xs font-bold">ঢাকার ভেতরে</div>
+              <div className="text-[11px] text-zinc-500 tabular-nums">৳{dhakaFeeLabel} · ২৪ ঘণ্টায়</div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsDhaka(false)}
+              className={`min-h-[46px] px-3 py-2 rounded-lg border text-left transition-colors cursor-pointer ${
+                !isDhaka
+                  ? 'border-zinc-900 bg-white text-zinc-900 shadow-xs'
+                  : 'border-zinc-200 bg-white/70 text-zinc-700 hover:bg-white'
+              }`}
+            >
+              <div className="text-xs font-bold">ঢাকার বাইরে</div>
+              <div className="text-[11px] text-zinc-500 tabular-nums">৳{outsideFeeLabel} · ৪৮–৭২ ঘণ্টায়</div>
+            </button>
+          </div>
+
+          {isDhaka && shippingSettings?.dhakaAreas && shippingSettings.dhakaAreas.length > 0 && (
+            <select
+              value={dhakaArea}
+              onChange={(e) => setDhakaArea(e.target.value)}
+              aria-label="ঢাকার নির্দিষ্ট এলাকা"
+              className="w-full min-h-[40px] px-3 py-2 bg-white border border-zinc-200 rounded-lg text-xs text-zinc-900 focus:border-zinc-900 focus:outline-none cursor-pointer"
+            >
+              {shippingSettings.dhakaAreas.map((area) => (
+                <option key={area.id} value={area.name.toLowerCase()}>
+                  {area.name} — ৳{area.charge ?? dhakaFeeLabel} ({area.estimatedDelivery || '২৪ ঘণ্টায়'})
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-zinc-800 mb-1">
+            ডেলিভারি ঠিকানা *
+          </label>
+          <textarea
+            required
+            rows={2}
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            placeholder="বাসা/বাড়ি নম্বর, রোড, এলাকা বা থানা ও জেলা লিখুন"
+            className="w-full px-3 py-2 bg-white border border-zinc-200 rounded-lg text-xs sm:text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none"
+          />
+        </div>
+
+        <div className="bg-white/90 border border-emerald-200/80 rounded-lg px-3 py-2 space-y-1 text-xs">
+          <div className="flex justify-between text-zinc-600">
+            <span>পণ্যের দাম ({safeQty}টি)</span>
+            <span className="font-semibold font-mono tabular-nums text-zinc-900">
+              ৳{subtotal.toLocaleString()}
+            </span>
+          </div>
+          <div className="flex justify-between text-zinc-600">
+            <span>ডেলিভারি চার্জ ({isDhaka ? 'ঢাকার ভেতরে' : 'ঢাকার বাইরে'})</span>
+            <span className="font-semibold font-mono tabular-nums text-zinc-900">
+              {shippingFee === 0 ? 'ফ্রি' : `৳${shippingFee.toLocaleString()}`}
+            </span>
+          </div>
+          <div className="pt-1 border-t border-zinc-200 flex justify-between items-baseline">
+            <span className="font-bold text-zinc-900">সর্বমোট মূল্য</span>
+            <span className="text-sm sm:text-base font-black font-mono tabular-nums text-zinc-900">
+              ৳{finalTotal.toLocaleString()}
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting || maxStock <= 0}
+          className="w-full min-h-[46px] py-3 px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+        >
+          {maxStock <= 0 ? (
+            <span>স্টক শেষ</span>
+          ) : submitting ? (
+            <span>অর্ডার কনফার্ম হচ্ছে...</span>
+          ) : (
+            <>
+              <span>অর্ডার কনফার্ম করুন · ৳{finalTotal.toLocaleString()}</span>
+              <Check className="w-4 h-4" />
+            </>
+          )}
+        </button>
+      </form>
+    </div>
+  );
+};
+

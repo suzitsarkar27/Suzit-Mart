@@ -1,5 +1,7 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 import { db } from './db';
 import { handleAiChatQuery } from './aiChatbot';
 import { generateLandingPageWithAi, sanitizeCustomLandingHtml } from './landingPageAi';
@@ -721,21 +723,51 @@ apiRouter.delete('/products/:id', requireAdminAuth, (req: Request, res: Response
 // ==========================================
 // CATEGORIES & BRANDS
 // ==========================================
+function sanitizeCategoryPayload(raw: any) {
+  const { actor: _a, actorName: _an, ...rest } = raw || {};
+  const isSafeAssetUrl = (u?: unknown) => {
+    if (typeof u !== 'string') return false;
+    const t = u.trim();
+    if (!t) return true;
+    return t.startsWith('/') || /^https?:\/\//i.test(t);
+  };
+  if (rest.image !== undefined && !isSafeAssetUrl(rest.image)) {
+    delete rest.image;
+  }
+  if (rest.bannerImage !== undefined && !isSafeAssetUrl(rest.bannerImage)) {
+    delete rest.bannerImage;
+  }
+  return rest;
+}
+
 apiRouter.get('/categories', (_req: Request, res: Response) => {
   const categories = db.getCategories();
   res.json(categories);
 });
 
 apiRouter.post('/categories', requireAdminAuth, (req: Request, res: Response) => {
-  const categoryData = req.body.category || req.body;
-  const actorName = req.body.actorName || req.body.actor || 'Admin';
+  const raw = req.body.category || req.body;
+  const actorName = String(req.body.actorName || req.body.actor || 'Admin');
+  const categoryData = sanitizeCategoryPayload(raw);
+  if (!String(categoryData.name || '').trim()) {
+    return res.status(400).json({ success: false, error: 'Category name is required' });
+  }
   const saved = db.saveCategory(categoryData, actorName);
   res.json({ success: true, category: saved });
 });
 
+apiRouter.put('/categories', requireAdminAuth, (req: Request, res: Response) => {
+  const list = Array.isArray(req.body?.categories) ? req.body.categories : [];
+  const actorName = String(req.body?.actorName || req.body?.actor || 'Admin');
+  const sanitizedList = list.map(sanitizeCategoryPayload);
+  const categories = db.saveCategoriesBatch(sanitizedList, actorName);
+  res.json({ success: true, categories });
+});
+
 apiRouter.put('/categories/:id', requireAdminAuth, (req: Request, res: Response) => {
-  const categoryData = { ...req.body, id: req.params.id };
-  const actorName = req.body.actorName || req.body.actor || 'Admin';
+  const raw = req.body.category || req.body;
+  const actorName = String(req.body.actorName || req.body.actor || 'Admin');
+  const categoryData = { ...sanitizeCategoryPayload(raw), id: req.params.id };
   const saved = db.saveCategory(categoryData, actorName);
   res.json({ success: true, category: saved });
 });
@@ -1929,127 +1961,528 @@ apiRouter.post('/orders/:id/sync-courier-status', requireAdminAuth, async (req: 
   }
 });
 
-apiRouter.post('/orders/:id/simulate-move', requireAdminAuth, (req: Request, res: Response) => {
-  const orders = (db as any).data?.orders || [];
-  const order = orders.find((o: any) => o.id === req.params.id || o.orderNumber === req.params.id);
+const LEGACY_MOCK_TRACK_PREFIXES = ['PTH-', 'SZT-', 'BULK-', 'CNS-', 'SF-CONS-', 'TRK-'];
 
-  // Generate slightly moved coordinate in Dhaka
-  const baseLat = 23.7925;
-  const baseLng = 90.4076;
-  const jitterLat = (Math.random() - 0.5) * 0.008;
-  const jitterLng = (Math.random() - 0.5) * 0.008;
+function isRealSteadfastIdentifier(value?: string | null): boolean {
+  const clean = String(value || '').trim();
+  if (!clean) return false;
+  const upper = clean.toUpperCase();
+  return !LEGACY_MOCK_TRACK_PREFIXES.some((prefix) => upper.startsWith(prefix));
+}
 
-  const location = {
-    latitude: Number((baseLat + jitterLat).toFixed(5)),
-    longitude: Number((baseLng + jitterLng).toFixed(5)),
-    speed: Math.floor(18 + Math.random() * 15),
-    heading: Math.floor(Math.random() * 360),
-    accuracy: 3,
-    landmark: 'Near Dhanmondi Lake & Satmasjid Road, approaching destination',
-    updatedAt: new Date().toISOString(),
+function getSteadfastMilestoneLabelBn(canonicalStatus: string, rawStatus?: string | null): string {
+  const raw = String(rawStatus || '').trim().toLowerCase();
+  if (raw === 'delivered') return 'ডেলিভারি সম্পন্ন হয়েছে (Steadfast)';
+  if (raw === 'delivered_approval_pending') return 'ডেলিভারি সম্পন্ন (Steadfast অ্যাপ্রুভাল পেন্ডিং)';
+  if (raw === 'partial_delivered' || raw === 'partial_delivered_approval_pending') return 'আংশিক ডেলিভারি সম্পন্ন (Steadfast)';
+  if (raw === 'cancelled' || raw === 'cancelled_approval_pending') return 'পার্সেলটি বাতিল / রিটার্ন হয়েছে (Steadfast)';
+  if (raw === 'hold') return 'Steadfast হাবে পার্সেল হোল্ডে আছে';
+  if (raw === 'in_review' || raw === 'pending') return 'Steadfast পিকআপ হাবে রিভিউ হচ্ছে';
+
+  switch (String(canonicalStatus || '').toLowerCase()) {
+    case 'delivered':
+      return 'ডেলিভারি সম্পন্ন হয়েছে';
+    case 'out_for_delivery':
+      return 'ডেলিভারির জন্য রাইডারের কাছে বের হয়েছে';
+    case 'in_transit':
+    case 'shipped':
+      return 'কুরিয়ার ট্রানজিটে রয়েছে';
+    case 'processing':
+    case 'ready':
+      return 'প্যাকেজিং ও কুরিয়ার হ্যান্ডওভার চলছে';
+    case 'confirmed':
+      return 'অর্ডার কনফার্ম করা হয়েছে';
+    case 'cancelled':
+    case 'returned':
+      return 'অর্ডার বাতিল / রিটার্ন করা হয়েছে';
+    default:
+      return 'অর্ডার গ্রহণ করা হয়েছে (পেন্ডিং)';
+  }
+}
+
+async function syncSingleOrderWithSteadfast(
+  order: any,
+  sfConfig: ReturnType<typeof resolveSteadfastConfig>
+): Promise<{
+  configured: boolean;
+  attempted: boolean;
+  synced: boolean;
+  rawStatus: string | null;
+  mappedTitle: string | null;
+  syncedAt: string | null;
+  error: string | null;
+  mutated: boolean;
+}> {
+  const configured = Boolean(sfConfig.apiKey && sfConfig.secretKey);
+  const existingRaw = order?.courier?.rawStatus ? String(order.courier.rawStatus) : null;
+  const existingSyncedAt = order?.courier?.lastSyncedAt ? String(order.courier.lastSyncedAt) : null;
+
+  if (!configured) {
+    return {
+      configured: false,
+      attempted: false,
+      synced: false,
+      rawStatus: existingRaw,
+      mappedTitle: order?.courier?.lastCheckpoint || null,
+      syncedAt: existingSyncedAt,
+      error: 'Steadfast API credentials are not configured on the server.',
+      mutated: false,
+    };
+  }
+
+  const rawCid = String(order?.courier?.consignmentId || '').trim();
+  const hasRealCid = isRealSteadfastIdentifier(rawCid);
+  const rawInvoice = String(order?.courier?.invoice || order?.orderNumber || order?.id || '').trim();
+  const isSteadfastProvider = String(order?.courier?.provider || '').toLowerCase() === 'steadfast';
+
+  // Only attempt invoice lookup if order is linked to Steadfast or has a real Steadfast CID or valid invoice
+  if (!hasRealCid && !rawInvoice) {
+    return {
+      configured: true,
+      attempted: false,
+      synced: false,
+      rawStatus: existingRaw,
+      mappedTitle: order?.courier?.lastCheckpoint || null,
+      syncedAt: existingSyncedAt,
+      error: null,
+      mutated: false,
+    };
+  }
+
+  try {
+    const liveRes = hasRealCid
+      ? await getSteadfastStatusByCid(sfConfig, rawCid)
+      : await getSteadfastStatusByInvoice(sfConfig, rawInvoice);
+
+    const rawStatus = String(liveRes?.delivery_status || '').trim();
+    if (!rawStatus || rawStatus.toLowerCase() === 'unknown') {
+      return {
+        configured: true,
+        attempted: true,
+        synced: false,
+        rawStatus: existingRaw,
+        mappedTitle: order?.courier?.lastCheckpoint || null,
+        syncedAt: existingSyncedAt,
+        error: isSteadfastProvider ? 'Steadfast status is currently unavailable.' : null,
+        mutated: false,
+      };
+    }
+
+    const mapped = mapSteadfastDeliveryStatus(rawStatus);
+    const nowIso = new Date().toISOString();
+
+    order.status = mapped.canonicalStatus;
+    order.orderStatus =
+      mapped.canonicalStatus === 'delivered'
+        ? 'Delivered'
+        : mapped.canonicalStatus === 'cancelled'
+        ? 'Cancelled'
+        : mapped.canonicalStatus === 'out_for_delivery'
+        ? 'Out for delivery'
+        : mapped.canonicalStatus === 'processing'
+        ? 'Processing'
+        : 'Shipped';
+    order.updatedAt = nowIso;
+
+    if (
+      mapped.isDelivered &&
+      String(order.paymentMethod || '').toLowerCase() === 'cod' &&
+      rawStatus.toLowerCase() === 'delivered'
+    ) {
+      order.paymentStatus = 'paid';
+    }
+
+    order.courier = {
+      ...(order.courier || {}),
+      provider: 'steadfast',
+      providerName: order?.courier?.providerName || 'Steadfast Courier',
+      ...(hasRealCid ? { consignmentId: rawCid } : {}),
+      invoice: rawInvoice || order?.courier?.invoice,
+      status: mapped.canonicalStatus,
+      rawStatus,
+      lastCheckpoint: mapped.title,
+      lastCheckpointTime: nowIso,
+      lastSyncedAt: nowIso,
+    };
+
+    if (!Array.isArray(order.timeline)) order.timeline = [];
+    const lastEntry = order.timeline[order.timeline.length - 1];
+    if (!lastEntry || lastEntry.status !== mapped.canonicalStatus || lastEntry.title !== mapped.title) {
+      order.timeline.push({
+        status: mapped.canonicalStatus,
+        timestamp: nowIso,
+        title: mapped.title,
+        description: `Steadfast live API status: ${rawStatus}`,
+        actor: 'Steadfast Live API',
+      });
+    }
+
+    return {
+      configured: true,
+      attempted: true,
+      synced: true,
+      rawStatus,
+      mappedTitle: mapped.title,
+      syncedAt: nowIso,
+      error: null,
+      mutated: true,
+    };
+  } catch (err: any) {
+    return {
+      configured: true,
+      attempted: true,
+      synced: false,
+      rawStatus: existingRaw,
+      mappedTitle: order?.courier?.lastCheckpoint || null,
+      syncedAt: existingSyncedAt,
+      error: isSteadfastProvider ? err?.message || 'Steadfast API sync failed' : null,
+      mutated: false,
+    };
+  }
+}
+
+function formatPublicTrackedOrder(
+  order: any,
+  steadfastLive: {
+    configured: boolean;
+    attempted: boolean;
+    synced: boolean;
+    rawStatus: string | null;
+    mappedTitle: string | null;
+    syncedAt: string | null;
+    error: string | null;
+  },
+  allWebhookLogs: any[]
+) {
+  const courier = order?.courier || null;
+  const rawConsignmentId = courier?.consignmentId ? String(courier.consignmentId).trim() : '';
+  const realConsignmentId = isRealSteadfastIdentifier(rawConsignmentId) ? rawConsignmentId : '';
+  const rawTrackingCode = String(
+    courier?.trackingCode ||
+      order?.courierTrackingCode ||
+      (isRealSteadfastIdentifier(courier?.trackingId) ? courier?.trackingId : '') ||
+      (isRealSteadfastIdentifier(order?.trackingCode) ? order?.trackingCode : '') ||
+      ''
+  ).trim();
+  const realTrackingCode = isRealSteadfastIdentifier(rawTrackingCode) ? rawTrackingCode : '';
+  const invoice = String(courier?.invoice || order?.orderNumber || order?.id || '').trim();
+
+  const matchingWebhooks = (allWebhookLogs || [])
+    .filter((log: any) => {
+      const lCid = String(log.consignmentId || '').trim();
+      const lInv = String(log.invoice || '').trim().toLowerCase();
+      return (
+        (realConsignmentId && lCid === realConsignmentId) ||
+        (invoice && lInv && lInv === invoice.toLowerCase()) ||
+        (order?.id && log.matchedOrderId === order.id)
+      );
+    })
+    .slice(0, 12)
+    .map((log: any) => ({
+      id: log.id,
+      status: log.status,
+      mappedStatus: log.mappedStatus,
+      trackingMessage: log.trackingMessage || '',
+      deliveryCharge: log.deliveryCharge || 0,
+      updatedAt: log.updatedAt || log.receivedAt,
+      receivedAt: log.receivedAt,
+    }));
+
+  const addrObj = order?.shippingAddress;
+  const deliveryAddress =
+    typeof addrObj === 'object' && addrObj !== null
+      ? [addrObj.address, addrObj.area, addrObj.city].filter(Boolean).join(', ')
+      : String(addrObj || '');
+
+  const rawTimeline = Array.isArray(order?.timeline) ? order.timeline : [];
+  const timeline = rawTimeline
+    .map((t: any) => ({
+      status: String(t.status || order?.status || 'pending'),
+      timestamp: t.timestamp || order?.createdAt || new Date().toISOString(),
+      title: String(t.title || ''),
+      description: String(t.description || ''),
+      actor: String(t.actor || ''),
+    }))
+    .sort((a: any, b: any) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+
+  const canonicalStatus = String(order?.status || 'pending');
+  const rawSteadfastStatus = steadfastLive.rawStatus || (courier?.rawStatus ? String(courier.rawStatus) : null);
+
+  return {
+    orderId: order.id,
+    orderNumber: order.orderNumber || order.id,
+    createdAt: order.createdAt || null,
+    updatedAt: order.updatedAt || order.createdAt || null,
+    status: canonicalStatus,
+    orderStatus: order.orderStatus || canonicalStatus,
+    statusLabelBn: getSteadfastMilestoneLabelBn(canonicalStatus, rawSteadfastStatus),
+    customerName: String(order.customerName || 'সম্মানিত ক্রেতা'),
+    customerPhone: normalizeBdPhone(order.customerPhone || '') || String(order.customerPhone || ''),
+    deliveryAddress,
+    city: typeof addrObj === 'object' && addrObj !== null ? addrObj.city || '' : '',
+    items: Array.isArray(order.items)
+      ? order.items.map((it: any) => ({
+          name: String(it.productName || it.name || 'Product'),
+          image: String(it.productImage || it.image || ''),
+          variantName: it.variantName ? String(it.variantName) : '',
+          quantity: Number(it.quantity || 1),
+          price: Number(it.price || 0),
+        }))
+      : [],
+    subtotal: Number(order.subtotal || 0),
+    shippingFee: Number(order.shippingFee ?? order.shippingCharge ?? 0),
+    total: Number(order.total || order.finalTotal || 0),
+    paymentMethod: String(order.paymentMethod || 'cod'),
+    paymentStatus: String(order.paymentStatus || 'pending'),
+    courier: {
+      provider: courier?.provider ? String(courier.provider) : null,
+      providerName:
+        courier?.providerName ||
+        (String(courier?.provider || '').toLowerCase() === 'steadfast' ? 'Steadfast Courier' : null),
+      consignmentId: realConsignmentId || null,
+      trackingCode: realTrackingCode || null,
+      invoice: invoice || null,
+      status: courier?.status || canonicalStatus,
+      rawStatus: rawSteadfastStatus,
+      deliveryCharge: courier?.deliveryCharge ? Number(courier.deliveryCharge) : null,
+      lastCheckpoint: courier?.lastCheckpoint || null,
+      lastCheckpointTime: courier?.lastCheckpointTime || null,
+      lastSyncedAt: steadfastLive.syncedAt || courier?.lastSyncedAt || null,
+      portalUrl: realTrackingCode
+        ? `https://steadfast.com.bd/t/${encodeURIComponent(realTrackingCode)}`
+        : null,
+      dispatchedToSteadfast: Boolean(
+        realConsignmentId ||
+          realTrackingCode ||
+          steadfastLive.synced ||
+          String(courier?.provider || '').toLowerCase() === 'steadfast'
+      ),
+    },
+    steadfastLive,
+    webhookEvents: matchingWebhooks,
+    timeline,
   };
+}
 
-  if (order) {
-    order.agentLocation = location;
+async function handleLiveParcelTrackingLookup(rawQuery: string) {
+  const cleanQuery = String(rawQuery || '').trim().slice(0, 64);
+  if (!cleanQuery) {
+    return {
+      statusCode: 400,
+      payload: {
+        success: false,
+        error: 'অনুগ্রহ করে আপনার মোবাইল নম্বর বা অর্ডার / কনসাইনমেন্ট নম্বর দিন।',
+        orders: [],
+      },
+    };
+  }
+
+  const normalizedPhone = normalizeBdPhone(cleanQuery);
+  const isPhoneQuery = /^01[3-9]\d{8}$/.test(normalizedPhone);
+  const queryLower = cleanQuery.toLowerCase();
+
+  const allOrders: any[] = Array.isArray((db as any).data?.orders) ? (db as any).data.orders : [];
+  let matchedOrders: any[] = [];
+
+  if (isPhoneQuery) {
+    matchedOrders = allOrders.filter(
+      (o: any) => normalizeBdPhone(String(o?.customerPhone || '')) === normalizedPhone
+    );
+  } else {
+    matchedOrders = allOrders.filter((o: any) => {
+      const candidates = [
+        o?.orderNumber,
+        o?.id,
+        o?.trackingCode,
+        o?.courierTrackingCode,
+        o?.courier?.trackingCode,
+        o?.courier?.trackingId,
+        o?.courier?.consignmentId,
+        o?.courier?.invoice,
+      ];
+      return candidates.some((c) => String(c || '').trim().toLowerCase() === queryLower);
+    });
+  }
+
+  // Sort matched orders newest first
+  matchedOrders.sort((a: any, b: any) => {
+    const tA = new Date(a?.createdAt || a?.updatedAt || 0).getTime();
+    const tB = new Date(b?.createdAt || b?.updatedAt || 0).getTime();
+    return tB - tA;
+  });
+
+  const sfConfig = resolveSteadfastConfig(db.getCourierProviders());
+  const steadfastConfigured = Boolean(sfConfig.apiKey && sfConfig.secretKey);
+  const webhookLogs = typeof db.getSteadfastWebhookLogs === 'function' ? db.getSteadfastWebhookLogs() : [];
+
+  // If no local order matched and query is a code/CID/invoice, try direct live lookup on Steadfast API
+  if (matchedOrders.length === 0 && !isPhoneQuery && steadfastConfigured) {
+    try {
+      let directRes: { status: number; delivery_status: string } | null = null;
+      let lookupMode: 'cid' | 'invoice' = 'cid';
+      if (/^\d+$/.test(cleanQuery)) {
+        try {
+          directRes = await getSteadfastStatusByCid(sfConfig, cleanQuery);
+          lookupMode = 'cid';
+        } catch {
+          directRes = await getSteadfastStatusByInvoice(sfConfig, cleanQuery);
+          lookupMode = 'invoice';
+        }
+      } else {
+        directRes = await getSteadfastStatusByInvoice(sfConfig, cleanQuery);
+        lookupMode = 'invoice';
+      }
+
+      if (directRes?.delivery_status && directRes.delivery_status.toLowerCase() !== 'unknown') {
+        const mapped = mapSteadfastDeliveryStatus(directRes.delivery_status);
+        const nowIso = new Date().toISOString();
+        const directOrder = {
+          orderId: cleanQuery,
+          orderNumber: cleanQuery,
+          createdAt: null,
+          updatedAt: nowIso,
+          status: mapped.canonicalStatus,
+          orderStatus: mapped.canonicalStatus,
+          statusLabelBn: getSteadfastMilestoneLabelBn(mapped.canonicalStatus, directRes.delivery_status),
+          customerName: 'Steadfast Direct Parcel',
+          customerPhone: '',
+          deliveryAddress: 'Steadfast Courier Live API',
+          city: '',
+          items: [],
+          subtotal: 0,
+          shippingFee: 0,
+          total: 0,
+          paymentMethod: 'cod',
+          paymentStatus: mapped.isDelivered ? 'paid' : 'pending',
+          courier: {
+            provider: 'steadfast',
+            providerName: 'Steadfast Courier',
+            consignmentId: lookupMode === 'cid' ? cleanQuery : null,
+            trackingCode: null,
+            invoice: lookupMode === 'invoice' ? cleanQuery : null,
+            status: mapped.canonicalStatus,
+            rawStatus: directRes.delivery_status,
+            deliveryCharge: null,
+            lastCheckpoint: mapped.title,
+            lastCheckpointTime: nowIso,
+            lastSyncedAt: nowIso,
+            portalUrl: null,
+            dispatchedToSteadfast: true,
+          },
+          steadfastLive: {
+            configured: true,
+            attempted: true,
+            synced: true,
+            rawStatus: directRes.delivery_status,
+            mappedTitle: mapped.title,
+            syncedAt: nowIso,
+            error: null,
+          },
+          webhookEvents: [],
+          timeline: [
+            {
+              status: mapped.canonicalStatus,
+              timestamp: nowIso,
+              title: mapped.title,
+              description: `Steadfast live API status: ${directRes.delivery_status}`,
+              actor: 'Steadfast Live API',
+            },
+          ],
+        };
+
+        return {
+          statusCode: 200,
+          payload: {
+            success: true,
+            query: cleanQuery,
+            normalizedPhone: null,
+            queryType: 'code' as const,
+            steadfastConfigured,
+            count: 1,
+            orders: [directOrder],
+          },
+        };
+      }
+    } catch {
+      // Fall through cleanly when Steadfast also has no record
+    }
+  }
+
+  if (matchedOrders.length === 0) {
+    return {
+      statusCode: 404,
+      payload: {
+        success: false,
+        query: isPhoneQuery ? normalizedPhone : cleanQuery,
+        normalizedPhone: isPhoneQuery ? normalizedPhone : null,
+        queryType: isPhoneQuery ? ('phone' as const) : ('code' as const),
+        steadfastConfigured,
+        count: 0,
+        orders: [],
+        error: isPhoneQuery
+          ? `${normalizedPhone} নম্বরে কোনো অর্ডার পাওয়া যায়নি। অর্ডার করার সময় ব্যবহৃত সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।`
+          : `"${cleanQuery}" দিয়ে কোনো অর্ডার বা পার্সেল পাওয়া যায়নি। আপনার মোবাইল নম্বর (যেমন 017XXXXXXXX) দিয়ে খুঁজুন।`,
+      },
+    };
+  }
+
+  // Sync top 5 newest orders live with Steadfast concurrently
+  const syncTargets = matchedOrders.slice(0, 5);
+  const syncResults = await Promise.all(
+    syncTargets.map((ord) => syncSingleOrderWithSteadfast(ord, sfConfig))
+  );
+
+  const anyMutated = syncResults.some((r) => r.mutated);
+  if (anyMutated) {
     (db as any).saveDatabaseSync((db as any).data);
   }
 
-  res.json({ success: true, location, orderId: req.params.id });
-});
-
-apiRouter.post('/orders/:id/courier-step', requireAdminAuth, (req: Request, res: Response) => {
-  const orders = (db as any).data?.orders || [];
-  const order = orders.find((o: any) => o.id === req.params.id || o.orderNumber === req.params.id);
-  if (!order) return res.status(404).json({ success: false, error: 'Order not found' });
-
-  const sequence = ['confirmed', 'in_transit', 'out_for_delivery', 'delivered'];
-  const curIdx = sequence.indexOf(order.status);
-  const nextStatus = curIdx !== -1 && curIdx < sequence.length - 1 ? sequence[curIdx + 1] : 'delivered';
-
-  order.status = nextStatus;
-  order.updatedAt = new Date().toISOString();
-  if (order.courier) {
-    order.courier.status = nextStatus;
-    order.courier.lastCheckpoint = nextStatus === 'delivered' ? 'Customer Delivery Handover Completed' : 'Rider On Delivery Route';
-    order.courier.lastCheckpointTime = new Date().toISOString();
-  }
-  if (!order.timeline) order.timeline = [];
-  order.timeline.push({
-    status: nextStatus,
-    timestamp: new Date().toISOString(),
-    title: nextStatus === 'delivered' ? 'Delivered to Customer' : `Order ${nextStatus.replace(/_/g, ' ')}`,
-    description: `Automated courier checkpoint update: Parcel is ${nextStatus}.`,
+  const formattedOrders = matchedOrders.map((ord, idx) => {
+    const syncInfo =
+      idx < syncResults.length
+        ? syncResults[idx]
+        : {
+            configured: steadfastConfigured,
+            attempted: false,
+            synced: false,
+            rawStatus: ord?.courier?.rawStatus || null,
+            mappedTitle: ord?.courier?.lastCheckpoint || null,
+            syncedAt: ord?.courier?.lastSyncedAt || null,
+            error: null,
+          };
+    return formatPublicTrackedOrder(ord, syncInfo, webhookLogs);
   });
 
-  (db as any).saveDatabaseSync((db as any).data);
-  res.json({ success: true, order, nextStatus });
+  return {
+    statusCode: 200,
+    payload: {
+      success: true,
+      query: isPhoneQuery ? normalizedPhone : cleanQuery,
+      normalizedPhone: isPhoneQuery ? normalizedPhone : null,
+      queryType: isPhoneQuery ? ('phone' as const) : ('code' as const),
+      steadfastConfigured,
+      count: formattedOrders.length,
+      orders: formattedOrders,
+    },
+  };
+}
+
+apiRouter.get('/tracking', async (req: Request, res: Response) => {
+  const rawQuery = String(req.query.q || req.query.phone || req.query.code || '').trim();
+  const result = await handleLiveParcelTrackingLookup(rawQuery);
+  return res.status(result.statusCode).json(result.payload);
 });
 
-apiRouter.get('/tracking/:code', (req: Request, res: Response) => {
-  const code = decodeURIComponent(req.params.code || '').trim();
-  const normalizedCode = code.toLowerCase();
-  const orders = (db as any).data?.orders || [];
-  const order = orders.find(
-    (o: any) =>
-      String(o.trackingCode || '').trim().toLowerCase() === normalizedCode ||
-      String(o.id || '').trim().toLowerCase() === normalizedCode ||
-      String(o.orderNumber || '').trim().toLowerCase() === normalizedCode ||
-      String(o.courier?.trackingId || '').trim().toLowerCase() === normalizedCode ||
-      String(o.courier?.consignmentId || '').trim().toLowerCase() === normalizedCode
-  );
+apiRouter.get('/tracking/phone/:phone', async (req: Request, res: Response) => {
+  const rawPhone = decodeURIComponent(String(req.params.phone || '')).trim();
+  const result = await handleLiveParcelTrackingLookup(rawPhone);
+  return res.status(result.statusCode).json(result.payload);
+});
 
-  if (!order) {
-    return res.status(404).json({ error: 'No tracking record found for tracking identifier: ' + code });
-  }
-
-  const agents = (db as any).data?.deliveryAgents || [];
-  const agent = agents[0] || {
-    id: 'agent-1',
-    name: 'Rafiqul Islam',
-    phone: '01711223344',
-    vehicleType: 'bike',
-    currentLocation: {
-      latitude: 23.7925,
-      longitude: 90.4078,
-      speed: 24,
-      heading: 185,
-      landmark: 'Near Gulshan 2 Circle, Dhaka',
-      updatedAt: new Date().toISOString(),
-    },
-  };
-
-  const trackingObj = {
-    orderId: order.id,
-    orderNumber: order.orderNumber,
-    isDispatched: order.status === 'out_for_delivery' || order.status === 'in_transit' || order.status === 'delivered',
-    trackingCode: order.trackingCode || `TRK-${order.id}`,
-    trackingId: order.trackingCode || `TRK-${order.id}`,
-    courierConsignmentId: order.courier?.consignmentId || `PTH-${Math.floor(100000 + Math.random() * 900000)}`,
-    status: order.status,
-    customerName: order.customerName,
-    customerPhone: order.customerPhone,
-    deliveryAddress: typeof order.shippingAddress === 'object' ? `${order.shippingAddress.address}, ${order.shippingAddress.area || ''}, ${order.shippingAddress.city || 'Dhaka'}` : String(order.shippingAddress || 'Dhaka, Bangladesh'),
-    shippingAddress: order.shippingAddress,
-    items: order.items,
-    total: order.total,
-    shippingFee: order.shippingFee,
-    paymentMethod: order.paymentMethod,
-    paymentStatus: order.paymentStatus,
-    estimatedDelivery: 'Same Day Express Delivery',
-    courier: order.courier || {
-      provider: 'pathao',
-      status: order.status,
-      consignmentId: `PTH-${Math.floor(100000 + Math.random() * 900000)}`,
-    },
-    agent,
-    assignedAgent: order.assignedAgent || agent,
-    agentLocation: order.agentLocation || agent.currentLocation,
-    timeline: order.timeline || [],
-    history: order.timeline || [],
-    updatedAt: order.updatedAt,
-  };
-
-  res.json(trackingObj);
+apiRouter.get('/tracking/:code', async (req: Request, res: Response) => {
+  const rawCode = decodeURIComponent(String(req.params.code || '')).trim();
+  const result = await handleLiveParcelTrackingLookup(rawCode);
+  return res.status(result.statusCode).json(result.payload);
 });
 
 // ==========================================
@@ -2773,12 +3206,37 @@ apiRouter.get('/cms/banners', (_req: Request, res: Response) => {
 });
 
 apiRouter.post('/cms/banners', requireAdminAuth, (req: Request, res: Response) => {
-  const banner = db.saveBanner(req.body.banner || req.body);
+  const banner = db.saveBanner(req.body.banner || req.body, req.body.actor || 'Admin');
   res.json(banner);
 });
 
+apiRouter.put('/cms/banners', requireAdminAuth, (req: Request, res: Response) => {
+  const incoming = Array.isArray(req.body?.banners) ? req.body.banners : null;
+  if (!incoming) {
+    return res.status(400).json({ success: false, error: 'banners array required' });
+  }
+  const normalized = incoming.map((b: any, idx: number) => ({
+    ...b,
+    id: String(b?.id || `ban-${Date.now()}-${idx}`),
+    title: String(b?.title || 'Untitled Banner'),
+    subtitle: String(b?.subtitle || ''),
+    buttonText: String(b?.buttonText || 'Shop Now'),
+    buttonUrl: String(b?.buttonUrl || '/shop'),
+    desktopImage: String(b?.desktopImage || ''),
+    mobileImage: String(b?.mobileImage || b?.desktopImage || ''),
+    displayOrder: Number(b?.displayOrder || idx + 1),
+    isActive: b?.isActive !== false,
+    colSpan: Number(b?.colSpan) === 2 ? 2 : 1,
+  }));
+  if ((db as any).data) {
+    (db as any).data.banners = normalized;
+    (db as any).saveDatabaseSync((db as any).data);
+  }
+  res.json({ success: true, banners: db.getBanners() });
+});
+
 apiRouter.put('/cms/banners/:id', requireAdminAuth, (req: Request, res: Response) => {
-  const banner = db.saveBanner({ ...req.body, id: req.params.id });
+  const banner = db.saveBanner({ ...req.body, id: req.params.id }, req.body.actor || 'Admin');
   res.json(banner);
 });
 
@@ -2805,8 +3263,23 @@ apiRouter.post('/cms/media', requireAdminAuth, (req: Request, res: Response) => 
 });
 
 apiRouter.post('/upload/image', requireAdminAuth, (req: Request, res: Response) => {
-  const { fileData } = req.body;
-  res.json({ success: true, url: fileData });
+  try {
+    const fileData = String(req.body?.fileData || '').trim();
+    const rawName = String(req.body?.fileName || 'banner').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 40) || 'banner';
+    const m = /^data:image\/(png|jpeg|jpg|webp|gif|avif);base64,([A-Za-z0-9+/=]+)$/i.exec(fileData);
+    if (m) {
+      const ext = m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+      const buf = Buffer.from(m[2], 'base64');
+      const uploadDir = path.join(process.cwd(), 'public', 'assets', 'images', 'uploads');
+      fs.mkdirSync(uploadDir, { recursive: true });
+      const filename = `${rawName}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      fs.writeFileSync(path.join(uploadDir, filename), buf);
+      return res.json({ success: true, url: `/assets/images/uploads/${filename}` });
+    }
+    return res.json({ success: true, url: fileData });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, error: err?.message || 'Image upload failed' });
+  }
 });
 
 // ==========================================

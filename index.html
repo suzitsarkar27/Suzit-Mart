@@ -15,7 +15,16 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SuzitMart – Premium Tech, Electronics & Lifestyle Store" />
     <meta name="twitter:description" content="Shop authentic smartphones, audio gear, smart accessories, and lifestyle essentials with fast nationwide delivery and Club Suzit rewards." />
-    <script type="module" crossorigin src="/assets/index-kVi99wmQ.js?v=20261207v3"></script>
+    <script>
+      (function(){
+        if(typeof fetch!=="function")return;
+        var p=window.__SZ_PREFETCH__=window.__SZ_PREFETCH__||{};
+        ["/api/products?includeAll=false","/api/categories","/api/brands","/api/cms/homepage","/api/cms/banners","/api/shipping/settings"].forEach(function(u){
+          p[u]=fetch(u,{credentials:"include",headers:{"X-Requested-With":"XMLHttpRequest"}}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-kVi99wmQ.js?v=20261209v1"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-xxWaLtqA.css?v=20261121v6">
     <style>
       /* Prevent horizontal scroll without creating a scroll container that breaks position: fixed */
@@ -35,7 +44,7 @@
         left: 0 !important;
         right: 0 !important;
         width: 100% !important;
-        z-index: 9998 !important;
+        z-index: 40 !important;
         background-color: #ffffff !important;
         transform: translate3d(0, 0, 0);
         -webkit-transform: translate3d(0, 0, 0);
@@ -56,11 +65,16 @@
         border-top: 1px solid #e4e4e7 !important;
         box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08) !important;
         padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
-        z-index: 9999 !important;
+        z-index: 45 !important;
         transform: translate3d(0, 0, 0);
         -webkit-transform: translate3d(0, 0, 0);
         backface-visibility: hidden;
         will-change: transform;
+      }
+
+      /* Cart drawer always renders cleanly above fixed header, bottom nav, and floating widgets */
+      .sz-cart-drawer {
+        z-index: 10050 !important;
       }
 
       #daraz-mobile-bottom-nav > div {
@@ -532,6 +546,34 @@
         .sm\:h-20 { height: 5rem; }
       }
 
+      /* Dynamic Hero Banner Grid System Utilities */
+      .sz-hero-scrim {
+        background: linear-gradient(to top, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.45) 55%, rgba(9, 9, 11, 0.08) 100%);
+      }
+      .sz-hero-scrim-strong {
+        background: linear-gradient(to top, rgba(9, 9, 11, 0.95) 0%, rgba(9, 9, 11, 0.62) 55%, rgba(9, 9, 11, 0.28) 100%);
+      }
+      .sz-hero-overlay-bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+      .sz-hero-featured {
+        min-height: 360px;
+      }
+      @media (min-width: 640px) {
+        .sz-hero-featured {
+          min-height: 410px;
+        }
+      }
+      .sz-hero-side-card {
+        min-height: 175px;
+      }
+      .sz-hero-add-card {
+        min-height: 220px;
+      }
+
       /* Home Page High-Advance GPU Scroll Choreography */
       #sz-scroll-progress {
         position: fixed;
@@ -651,6 +693,249 @@
           animation: none !important;
         }
       }
+
+      /* ============================================================
+         3D Animated Gradient ::before & ::after Hover Design System
+         ============================================================ */
+      @keyframes szGradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* 3D Perspective + Animated Gradient Top Rim on Home Product/Category Cards */
+      #home-scroll-stage .grid > *.sz-stagger-card.sz-settled {
+        position: relative;
+      }
+
+      #home-scroll-stage .grid > *.sz-stagger-card.sz-settled::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #ec4899, #10b981);
+        background-size: 250% 100%;
+        opacity: 0;
+        transform: scaleX(0.35);
+        transform-origin: center;
+        pointer-events: none;
+        z-index: 20;
+        transition:
+          transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 0.25s ease;
+      }
+
+      #home-scroll-stage .grid > *.sz-stagger-card.sz-settled:hover {
+        transform: perspective(900px) translate3d(0, -6px, 0) rotateX(2.5deg);
+        box-shadow:
+          0 20px 36px -12px rgba(16, 185, 129, 0.24),
+          0 10px 20px -8px rgba(99, 102, 241, 0.18);
+      }
+
+      #home-scroll-stage .grid > *.sz-stagger-card.sz-settled:hover::after {
+        opacity: 1;
+        transform: scaleX(1);
+        animation: szGradientFlow 2.6s ease infinite;
+      }
+
+      main button:not(.h-2):not(.w-18):not([class*="inset-"]):not([disabled]),
+      #main-app-header button:not([class*="absolute"]):not([disabled]),
+      .tag-slider-track button,
+      .btn-style1 {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* .btn-style1 Floating Lift + ::before Radial Ground Shadow Hover (preserves default button colors) */
+      .btn-style1,
+      main button:not(.h-2):not(.w-18):not([class*="inset-"]):not([class*="absolute"]):not([disabled])[class*="rounded-"],
+      #main-app-header button:not([class*="absolute"]):not([disabled])[class*="rounded-"] {
+        position: relative;
+        overflow: visible;
+        transition:
+          transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 0.25s ease,
+          border-color 0.3s ease,
+          color 0.3s ease,
+          box-shadow 0.35s ease;
+      }
+
+      .btn-style1::before,
+      main button:not(.h-2):not(.w-18):not([class*="inset-"]):not([class*="absolute"]):not([disabled])[class*="rounded-"]::before,
+      #main-app-header button:not([class*="absolute"]):not([disabled])[class*="rounded-"]::before {
+        content: "";
+        width: 100%;
+        height: 1em;
+        position: absolute;
+        left: 0;
+        bottom: -1.15em;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(0, 0, 0, 0.35) 0%,
+          rgba(0, 0, 0, 0) 80%
+        );
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.65s;
+      }
+
+      .btn-style1:hover,
+      main button:not(.h-2):not(.w-18):not([class*="inset-"]):not([class*="absolute"]):not([disabled])[class*="rounded-"]:hover,
+      #main-app-header button:not([class*="absolute"]):not([disabled])[class*="rounded-"]:hover {
+        transform: translateY(-0.25em);
+      }
+
+      .btn-style1:hover::before,
+      main button:not(.h-2):not(.w-18):not([class*="inset-"]):not([class*="absolute"]):not([disabled])[class*="rounded-"]:hover::before,
+      #main-app-header button:not([class*="absolute"]):not([disabled])[class*="rounded-"]:hover::before {
+        opacity: 1;
+      }
+
+      .btn-style1:active,
+      main button:not(.h-2):not(.w-18):not([class*="inset-"]):not([class*="absolute"]):not([disabled])[class*="rounded-"]:active,
+      #main-app-header button:not([class*="absolute"]):not([disabled])[class*="rounded-"]:active {
+        transform: translateY(0);
+      }
+
+      .btn-style1:active::before,
+      main button:not(.h-2):not(.w-18):not([class*="inset-"]):not([class*="absolute"]):not([disabled])[class*="rounded-"]:active::before,
+      #main-app-header button:not([class*="absolute"]):not([disabled])[class*="rounded-"]:active::before {
+        opacity: 0.45;
+      }
+
+      /* Tag Slider Links: Subtle Underline (::after) */
+      .tag-slider-track button {
+        position: relative;
+        padding-bottom: 2px;
+      }
+
+      .tag-slider-track button::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #059669, #06b6d4, #6366f1, #ec4899);
+        background-size: 200% 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        pointer-events: none;
+      }
+
+      .tag-slider-track button:hover::after {
+        transform: scaleX(1);
+        animation: szGradientFlow 2s ease infinite;
+      }
+
+      /* Accessible focus ring for all buttons */
+      main button:focus-visible,
+      #main-app-header button:focus-visible {
+        outline: 2px solid #059669;
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .btn-style1::before,
+        main button::before,
+        main button::after,
+        #main-app-header button::before,
+        #main-app-header button::after,
+        .tag-slider-track button::after,
+        #home-scroll-stage .grid > *.sz-stagger-card.sz-settled::after {
+          display: none !important;
+          animation: none !important;
+        }
+        .btn-style1:hover,
+        .btn-style1:active,
+        main button:hover,
+        main button:active,
+        #home-scroll-stage .grid > *.sz-stagger-card.sz-settled:hover {
+          transform: none !important;
+        }
+      }
+
+      /* Single-Product Short Bangla Checkout Form Utilities */
+      .bg-zinc-50\/70 { background-color: rgba(250, 250, 250, 0.70); }
+      .border-emerald-200\/80 { border-color: rgba(167, 243, 208, 0.80); }
+      .text-emerald-800\/80 { color: rgba(6, 95, 70, 0.80); }
+      .min-h-\[46px\] { min-height: 46px; }
+      .pt-5 { padding-top: 1.25rem; }
+      @media (min-width: 1024px) {
+        .lg\:gap-7 { gap: 1.75rem; }
+      }
+
+      /* Live Steadfast Parcel Tracking Utilities */
+      .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .w-0\.5 { width: 0.125rem; }
+      .disabled\:opacity-60:disabled { opacity: 0.6; }
+      .hover\:border-emerald-600:hover { border-color: #059669; }
+      @media (min-width: 640px) {
+        .sm\:py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        .sm\:justify-between { justify-content: space-between; }
+        .sm\:w-9 { width: 2.25rem; }
+        .sm\:h-9 { height: 2.25rem; }
+      }
+
+      /* Dynamic Category Grid System Utilities */
+      .mb-2\.5 { margin-bottom: 0.625rem; }
+      .disabled\:opacity-30:disabled { opacity: 0.3; }
+      .sz-cat-grid {
+        display: grid;
+        grid-template-columns: repeat(var(--sz-cat-cols-m, 3), minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      @media (min-width: 640px) {
+        .sm\:p-3 { padding: 0.75rem; }
+        .sm\:w-44 { width: 11rem; }
+        .sm\:w-72 { width: 18rem; }
+        .sz-cat-grid {
+          grid-template-columns: repeat(var(--sz-cat-cols-t, 4), minmax(0, 1fr));
+          gap: 1rem;
+        }
+        .sz-cat-span-2 {
+          grid-column: span 2 / span 2;
+        }
+      }
+      @media (min-width: 1024px) {
+        .sz-cat-grid {
+          grid-template-columns: repeat(var(--sz-cat-cols-d, 5), minmax(0, 1fr));
+          gap: 1rem;
+        }
+      }
+      .sz-cat-slider-track {
+        animation: categoryAutoSlide var(--sz-cat-speed, 26s) linear infinite;
+      }
+      .sz-cat-pause-hover:hover .category-slider-track {
+        animation-play-state: paused;
+      }
+      .sz-cat-slider-item {
+        flex: 0 0 auto;
+        width: clamp(128px, calc((100vw - 32px) / var(--sz-cat-cols-m, 3)), 210px);
+        padding-right: 12px;
+        box-sizing: border-box;
+      }
+      @media (min-width: 640px) {
+        .sz-cat-slider-item {
+          width: clamp(160px, calc((100vw - 48px) / var(--sz-cat-cols-t, 4)), 240px);
+          padding-right: 16px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .sz-cat-slider-item {
+          width: clamp(165px, calc(1180px / var(--sz-cat-cols-d, 5)), 260px);
+          padding-right: 16px;
+        }
+      }
+      .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+      .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      .disabled\:opacity-50:disabled { opacity: 0.5; }
+      .hover\:bg-emerald-200:hover { background-color: #a7f3d0; }
+      .hover\:bg-emerald-700:hover { background-color: #047857; }
+      .hover\:bg-zinc-300:hover { background-color: #d4d4d8; }
     </style>
   </head>
   <body>

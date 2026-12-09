@@ -116,7 +116,22 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ category, actorName }),
     }),
-  deleteCategory: (id: string) => fetchJson<{ success: boolean }>(`/api/categories/${id}`, { method: 'DELETE' }),
+  createCategory: (category: Partial<Category> & { actor?: string }) =>
+    fetchJson<{ success: boolean; category: Category }>('/api/categories', {
+      method: 'POST',
+      body: JSON.stringify(category),
+    }),
+  updateCategory: (id: string, category: Partial<Category> & { actor?: string }) =>
+    fetchJson<{ success: boolean; category: Category }>(`/api/categories/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(category),
+    }),
+  saveCategoriesBatch: (categories: Category[], actor = 'Admin') =>
+    fetchJson<{ success: boolean; categories: Category[] }>('/api/categories', {
+      method: 'PUT',
+      body: JSON.stringify({ categories, actor }),
+    }),
+  deleteCategory: (id: string) => fetchJson<{ success: boolean }>(`/api/categories/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
   getBrands: () => fetchJson<{ success: boolean; brands: Brand[] }>('/api/brands'),
   saveBrand: (brand: Partial<Brand>, actorName = 'Admin') =>
@@ -352,7 +367,41 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ banner, actorName }),
     }),
-  deleteBanner: (id: string) => fetchJson<{ success: boolean }>(`/api/cms/banners/${id}`, { method: 'DELETE' }),
+  createBanner: (banner: Partial<Banner> & { actor?: string }) =>
+    fetchJson<Banner>('/api/cms/banners', {
+      method: 'POST',
+      body: JSON.stringify(banner),
+    }),
+  updateBanner: (id: string, banner: Partial<Banner> & { actor?: string }) =>
+    fetchJson<Banner>(`/api/cms/banners/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(banner),
+    }),
+  saveBannersBatch: (banners: Banner[], actor = 'Admin') =>
+    fetchJson<{ success: boolean; banners: Banner[] }>('/api/cms/banners', {
+      method: 'PUT',
+      body: JSON.stringify({ banners, actor }),
+    }),
+  deleteBanner: (id: string, actor = 'Admin') =>
+    fetchJson<{ success: boolean }>(`/api/cms/banners/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      body: JSON.stringify({ actor }),
+    }),
+  updateHomepageSections: (sections: any[], actor = 'Admin') =>
+    fetchJson<{ success: boolean; sections: any[] }>('/api/cms/homepage', {
+      method: 'PUT',
+      body: JSON.stringify({ sections, actor }),
+    }),
+  updateHomepageSection: (id: string, payload: Record<string, any>) =>
+    fetchJson<any>(`/api/cms/homepage/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  uploadImageFile: (fileData: string, fileName?: string) =>
+    fetchJson<{ success: boolean; url: string }>('/api/upload/image', {
+      method: 'POST',
+      body: JSON.stringify({ fileData, fileName }),
+    }),
 
   getCMSPages: () => fetchJson<{ success: boolean; pages: CMSPage[] }>('/api/cms/pages'),
   getCMSPage: (slug: string) => fetchJson<{ success: boolean; page: CMSPage }>(`/api/cms/pages/${slug}`),
@@ -1116,5 +1165,26 @@ export const api = {
     fetchJson<{ success: boolean }>(`/api/landing-pages/${encodeURIComponent(id)}`, {
       method: 'DELETE',
     }),
+
+  getSettings: () => fetchJson<Record<string, any>>('/api/settings'),
+
+  updateSettings: (payload: Record<string, any>) =>
+    fetchJson<{ success: boolean; settings: Record<string, any> }>('/api/settings', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  trackParcelQuery: (query: string) =>
+    fetchJson<{
+      success: boolean;
+      query: string;
+      normalizedPhone: string | null;
+      queryType: 'phone' | 'code';
+      steadfastConfigured: boolean;
+      count: number;
+      orders: any[];
+      error?: string;
+    }>(`/api/tracking?q=${encodeURIComponent(query)}`),
 };
+
 

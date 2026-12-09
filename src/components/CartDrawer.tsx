@@ -81,6 +81,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onOrder
     }
   }, [customer]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   // Delivery charge calculation
@@ -196,7 +205,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onOrder
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+    <div className="fixed inset-0 sz-cart-drawer overflow-hidden">
       {/* Backdrop */}
       <div
         onClick={onClose}
@@ -234,10 +243,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onOrder
                 </button>
               )}
               <button
+                type="button"
                 onClick={onClose}
-                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200 transition-colors"
+                aria-label="Cancel and close cart"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-100 text-xs font-bold cursor-pointer transition-colors"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
+                <span>Cancel</span>
               </button>
             </div>
           </div>
@@ -252,12 +264,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onOrder
               <p className="text-xs text-slate-500 mt-1 max-w-xs">
                 Explore our catalog of authentic flagship devices, mechanical keyboards, and headphones.
               </p>
-              <button
-                onClick={onClose}
-                className="mt-5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-6 py-2.5 rounded-full transition-colors"
-              >
-                Start Shopping
-              </button>
+              <div className="mt-5 flex items-center justify-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold px-5 py-2.5 rounded-full transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-6 py-2.5 rounded-full transition-colors cursor-pointer"
+                >
+                  Start Shopping
+                </button>
+              </div>
             </div>
           ) : step === 'cart' ? (
             /* Step 1: Cart Review */
@@ -384,32 +406,42 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onOrder
                   <span className="text-base text-indigo-600">৳{(subtotal - couponDiscount).toLocaleString()}</span>
                 </div>
 
-                <button
-                  onClick={() => {
-                    setStep('checkout');
-                    trackMetaEvent('InitiateCheckout', {
-                      content_ids: items.map((i) => buildMetaContentId({ productId: i.productId, sku: i.sku })),
-                      content_type: 'product',
-                      value: subtotal - couponDiscount,
-                      currency: 'BDT',
-                      num_items: itemCount,
-                    }).catch(() => {});
-                    trackGaEvent('begin_checkout', {
-                      currency: 'BDT',
-                      value: subtotal - couponDiscount,
-                      items: items.map((i) => ({
-                        item_id: i.sku || i.productId,
-                        item_name: i.name,
-                        price: i.price,
-                        quantity: i.quantity,
-                      })),
-                    }).catch(() => {});
-                  }}
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm shadow-md shadow-indigo-200 transition-all cursor-pointer"
-                >
-                  <span>Proceed to Checkout</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs transition-colors cursor-pointer shrink-0"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStep('checkout');
+                      trackMetaEvent('InitiateCheckout', {
+                        content_ids: items.map((i) => buildMetaContentId({ productId: i.productId, sku: i.sku })),
+                        content_type: 'product',
+                        value: subtotal - couponDiscount,
+                        currency: 'BDT',
+                        num_items: itemCount,
+                      }).catch(() => {});
+                      trackGaEvent('begin_checkout', {
+                        currency: 'BDT',
+                        value: subtotal - couponDiscount,
+                        items: items.map((i) => ({
+                          item_id: i.sku || i.productId,
+                          item_name: i.name,
+                          price: i.price,
+                          quantity: i.quantity,
+                        })),
+                      }).catch(() => {});
+                    }}
+                    className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm shadow-md shadow-indigo-200 transition-all cursor-pointer"
+                  >
+                    <span>Proceed to Checkout</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
@@ -716,14 +748,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose, onOrder
                   <span className="text-xl font-mono tabular-nums">৳{grandTotal.toLocaleString()}</span>
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full min-h-[46px] bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-sm transition-all cursor-pointer"
-                >
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>{isSubmitting ? 'অর্ডার কনফার্ম হচ্ছে...' : `অর্ডার কনফার্ম করুন (৳${grandTotal.toLocaleString()})`}</span>
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="px-4 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs transition-colors cursor-pointer shrink-0"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="flex-1 min-h-[46px] bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-sm transition-all cursor-pointer"
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>{isSubmitting ? 'অর্ডার কনফার্ম হচ্ছে...' : `অর্ডার কনফার্ম করুন (৳${grandTotal.toLocaleString()})`}</span>
+                  </button>
+                </div>
 
                 <p className="text-[11px] text-slate-500 text-center flex items-center justify-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />

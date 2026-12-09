@@ -1511,12 +1511,14 @@
       "id": "sec-hero",
       "type": "hero_banner",
       "title": "Hero Banners",
-      "displayOrder": 1,
+      "displayOrder": 2,
       "isEnabled": true,
       "config": {
         "autoplay": true,
         "intervalSeconds": 5
-      }
+      },
+      "subtitle": "",
+      "actor": "Tanvir Ahmed (Super Admin)"
     },
     {
       "id": "sec-categories",
@@ -2184,7 +2186,25 @@
     "targetConversionRate": 2.5,
     "targetOrganicSharePct": 35
   },
-  "googleTelemetryLogs": [],
+  "googleTelemetryLogs": [
+    {
+      "id": "ga-1796736858139-onr1",
+      "eventName": "page_view",
+      "clientId": "704882561.1796375176",
+      "sessionId": "s_1796736180613_g6bm7",
+      "path": "/",
+      "pageTitle": "SuzitMart – Premium Tech, Electronics & Lifestyle Store",
+      "referrer": "https://aistudio.google.com/",
+      "sourceMedium": "google / organic",
+      "deviceCategory": "desktop",
+      "currency": "BDT",
+      "mpStatus": "skipped",
+      "mpMessage": "MP disabled",
+      "lcpMs": 1840,
+      "clsScore": 0.45,
+      "createdAt": "2026-12-08T13:34:18.139Z"
+    }
+  ],
   "gscQuerySnapshots": [],
   "landingPages": [
     {
@@ -2568,6 +2588,17 @@
   ],
   "adminSessionVersion": 1,
   "adminSessions": [
+    {
+      "idHash": "be71b4b2f2658f4f07d9827cff0663cbab692a05026df7490df34eb527e3c7dc",
+      "roleType": "superadmin",
+      "userId": "mod-1",
+      "name": "Executive SuperAdmin",
+      "email": "admin@suzitmart.com.bd",
+      "roleId": "role-superadmin",
+      "ver": 1,
+      "createdAt": "2026-12-08T13:33:35.700Z",
+      "expiresAt": "2027-01-07T13:33:35.700Z"
+    },
     {
       "idHash": "0f797f3c4f74bbfb3da27318b366c6c091b99e18899fedd5ae6d7086f279742a",
       "roleType": "superadmin",

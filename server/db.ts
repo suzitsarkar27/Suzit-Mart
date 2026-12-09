@@ -660,28 +660,102 @@ class DatabaseService {
 
   // --- CATEGORIES ---
   getCategories(): Category[] {
-    return this.data.categories;
+    return [...this.data.categories].sort(
+      (a, b) => (Number(a.displayOrder) || 999) - (Number(b.displayOrder) || 999)
+    );
   }
 
-  saveCategory(cat: Category, actorName = 'Admin'): Category {
-    const idx = this.data.categories.findIndex((c) => c.id === cat.id);
+  saveCategory(cat: Partial<Category> & { id?: string }, actorName = 'Admin'): Category {
+    const cleanSlug = (
+      String(cat.slug || cat.name || 'category')
+        .toLowerCase()
+        .replace(/[^a-z0-9\u0980-\u09ff-]+/g, '-')
+        .replace(/^-+|-+$/g, '') || `cat-${Date.now()}`
+    );
+
+    const idx = cat.id ? this.data.categories.findIndex((c) => c.id === cat.id) : -1;
+    let saved: Category;
     if (idx >= 0) {
-      this.data.categories[idx] = cat;
+      const existing = this.data.categories[idx];
+      saved = {
+        ...existing,
+        ...cat,
+        id: existing.id,
+        slug: cat.slug ? cleanSlug : existing.slug,
+        displayOrder:
+          cat.displayOrder !== undefined ? Number(cat.displayOrder) : existing.displayOrder,
+        isActive: cat.isActive !== undefined ? Boolean(cat.isActive) : existing.isActive,
+      };
+      this.data.categories[idx] = saved;
     } else {
-      cat.id = cat.id || 'cat-' + Date.now();
-      this.data.categories.push(cat);
+      const nextOrder =
+        cat.displayOrder !== undefined
+          ? Number(cat.displayOrder)
+          : this.data.categories.length + 1;
+      saved = {
+        id: cat.id || 'cat-' + Date.now(),
+        name: String(cat.name || 'New Category').trim(),
+        slug: cleanSlug,
+        parentId: cat.parentId || null,
+        image: String(cat.image || '').trim(),
+        bannerImage: cat.bannerImage ? String(cat.bannerImage).trim() : undefined,
+        iconName: cat.iconName ? String(cat.iconName).trim() : undefined,
+        accentColor: cat.accentColor ? String(cat.accentColor).trim() : undefined,
+        badgeText: cat.badgeText ? String(cat.badgeText).trim() : undefined,
+        colSpan: cat.colSpan === 2 ? 2 : 1,
+        description: String(cat.description || '').trim(),
+        displayOrder: nextOrder,
+        isActive: cat.isActive !== false,
+        seo: cat.seo || {
+          title: `${String(cat.name || 'Category').trim()} | SuzitMart`,
+          description: String(cat.description || '').trim(),
+          focusKeyword: cleanSlug,
+          secondaryKeywords: [],
+          slug: cleanSlug,
+          robots: 'index, follow',
+        },
+      };
+      this.data.categories.push(saved);
     }
     this.addAuditLog({
       id: 'log-' + Date.now(),
       timestamp: new Date().toISOString(),
       actor: { id: 'admin', name: actorName, role: 'Staff' },
-      action: `Saved Category: ${cat.name}`,
+      action: `Saved Category: ${saved.name}`,
       module: 'Products',
-      details: `Slug: ${cat.slug}`,
+      details: `Slug: ${saved.slug}`,
       severity: 'info',
     });
     this.persist();
-    return cat;
+    return saved;
+  }
+
+  saveCategoriesBatch(categories: Category[], actorName = 'Admin'): Category[] {
+    const sanitized = (categories || []).map((cat, idx) => ({
+      ...cat,
+      id: cat.id || `cat-${Date.now()}-${idx}`,
+      name: String(cat.name || 'Category').trim(),
+      slug:
+        String(cat.slug || cat.name || `category-${idx + 1}`)
+          .toLowerCase()
+          .replace(/[^a-z0-9\u0980-\u09ff-]+/g, '-')
+          .replace(/^-+|-+$/g, '') || `cat-${idx + 1}`,
+      displayOrder: idx + 1,
+      colSpan: (cat.colSpan === 2 ? 2 : 1) as 1 | 2,
+      isActive: cat.isActive !== false,
+    }));
+    this.data.categories = sanitized;
+    this.addAuditLog({
+      id: 'log-' + Date.now(),
+      timestamp: new Date().toISOString(),
+      actor: { id: 'admin', name: actorName, role: 'Staff' },
+      action: `Updated Category Grid Sequence (${sanitized.length} items)`,
+      module: 'Products',
+      details: `Saved ${sanitized.length} categories`,
+      severity: 'info',
+    });
+    this.persist();
+    return this.getCategories();
   }
 
   deleteCategory(id: string): boolean {

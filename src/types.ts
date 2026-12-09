@@ -80,11 +80,29 @@ export interface Category {
   parentId?: string | null;
   image: string;
   bannerImage?: string;
+  iconName?: string;
+  accentColor?: string;
+  badgeText?: string;
+  colSpan?: 1 | 2;
   description: string;
   displayOrder: number;
   isActive: boolean;
-  seo: SEOMetadata;
+  seo?: Partial<SEOMetadata> & { metaDescription?: string };
   subcategories?: Category[];
+}
+
+export interface CategoryGridConfig {
+  layoutMode: 'grid' | 'slider' | 'compact';
+  gridColumnsDesktop: 3 | 4 | 5 | 6 | 8;
+  gridColumnsMobile: 2 | 3 | 4;
+  maxItems: number;
+  cardStyle: 'icon_card' | 'tile_banner' | 'minimal_circle';
+  iconSize: 'sm' | 'md' | 'lg';
+  showDescription: boolean;
+  showProductCount: boolean;
+  autoSliderEnabled: boolean;
+  sliderSpeedSec: number;
+  pauseOnHover: boolean;
 }
 
 export interface Brand {
@@ -422,6 +440,9 @@ export interface Banner {
   buttonUrl: string;
   desktopImage: string;
   mobileImage: string;
+  badgeText?: string;
+  colSpan?: 1 | 2;
+  placement?: 'slider' | 'grid' | 'auto';
   startDate?: string;
   endDate?: string;
   displayOrder: number;
