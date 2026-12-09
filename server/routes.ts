@@ -3462,6 +3462,1273 @@ apiRouter.get('/admin/metrics', requireAdminAuth, (_req: Request, res: Response)
   });
 });
 
+apiRouter.get('/admin/order-analytics', requireAdminAuth, (req: Request, res: Response) => {
+  const rawRange = String(req.query.range || 'all').toLowerCase();
+  const range: 'today' | '7d' | '14d' | '30d' | '90d' | 'all' | 'custom' =
+    rawRange === 'today' ||
+    rawRange === '7d' ||
+    rawRange === '14d' ||
+    rawRange === '30d' ||
+    rawRange === '90d' ||
+    rawRange === 'custom'
+      ? rawRange
+      : 'all';
+  const fromQuery = String(req.query.from || '').trim().slice(0, 10);
+  const toQuery = String(req.query.to || '').trim().slice(0, 10);
+  const zoneFilter = String(req.query.zone || 'all').toLowerCase();
+  const areaFilter = String(req.query.area || 'all').trim();
+  const areaFilterLow = areaFilter.toLowerCase();
+  const paymentFilter = String(req.query.payment || 'all').toLowerCase();
+  const rawStatusFocus = String(req.query.statusFocus || 'all').toLowerCase();
+  const statusFocus: 'all' | 'success' | 'active' | 'cancelled' =
+    rawStatusFocus === 'success' ||
+    rawStatusFocus === 'active' ||
+    rawStatusFocus === 'cancelled'
+      ? rawStatusFocus
+      : 'all';
+  const searchQuery = String(req.query.q || '').trim().toLowerCase();
+
+  const allOrders = ((db as any).data?.orders || []) as any[];
+  const products = ((db as any).data?.products || []) as any[];
+  const categories = ((db as any).data?.categories || []) as any[];
+  const abandonments = ((db as any).data?.cartAbandonments || []) as any[];
+
+  const productById = new Map<string, any>();
+  for (const p of products) {
+    if (p?.id) productById.set(String(p.id), p);
+  }
+  const categoryNameById = new Map<string, string>();
+  for (const c of categories) {
+    if (c?.id) categoryNameById.set(String(c.id), String(c.name || 'Uncategorized'));
+  }
+
+  const toDhakaDayKey = (iso: string): string => {
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
+    }
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(dt);
+  };
+
+  const getDhakaHour = (iso: string): number => {
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return 12;
+    const h = Number(
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Dhaka',
+        hour: '2-digit',
+        hour12: false,
+      }).format(dt)
+    );
+    return Number.isFinite(h) ? h % 24 : 12;
+  };
+
+  const addDaysToKey = (dayKey: string, delta: number): string => {
+    const [y, m, d] = dayKey.split('-').map(Number);
+    const utc = new Date(Date.UTC(y, m - 1, d + delta));
+    return utc.toISOString().slice(0, 10);
+  };
+
+  const todayKey = toDhakaDayKey(new Date().toISOString());
+  const validDateRe = /^\d{4}-\d{2}-\d{2}$/;
+  const customFrom = validDateRe.test(fromQuery) ? fromQuery : '';
+  const customTo = validDateRe.test(toQuery) ? toQuery : '';
+
+  const rangeStartKey =
+    range === 'today'
+      ? todayKey
+      : range === '7d'
+      ? addDaysToKey(todayKey, -6)
+      : range === '14d'
+      ? addDaysToKey(todayKey, -13)
+      : range === '30d'
+      ? addDaysToKey(todayKey, -29)
+      : range === '90d'
+      ? addDaysToKey(todayKey, -89)
+      : range === 'custom'
+      ? customFrom
+      : '';
+  const rangeEndKey = range === 'custom' && customTo ? customTo : '';
+
+  const BD_DISTRICTS = [
+    'Chattogram',
+    'Chittagong',
+    'Sylhet',
+    'Habiganj',
+    'Gazipur',
+    'Narayanganj',
+    'Rajshahi',
+    'Khulna',
+    'Cumilla',
+    'Comilla',
+    'Barishal',
+    'Rangpur',
+    'Mymensingh',
+    'Bogura',
+    "Cox's Bazar",
+    'Jessore',
+    'Jashore',
+    'Noakhali',
+    'Narsingdi',
+    'Tangail',
+    'Feni',
+    'Brahmanbaria',
+    'Savar',
+    'Tongi',
+    'Ashulia',
+    'Keraniganj',
+    'Kushtia',
+    'Dinajpur',
+    'Pabna',
+    'Bogra',
+    'Faridpur',
+    'Manikganj',
+    'Munshiganj',
+  ];
+
+  const toTitleCase = (val: string) =>
+    val
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+
+  const normalizeDistrictAlias = (name: string): string => {
+    const low = name.trim().toLowerCase();
+    if (low === 'chittagong') return 'Chattogram';
+    if (low === 'comilla') return 'Cumilla';
+    if (low === 'jessore') return 'Jashore';
+    if (low === 'bogra') return 'Bogura';
+    return toTitleCase(name);
+  };
+
+  const resolveOrderLocationMeta = (
+    o: any
+  ): {
+    area: string;
+    city: string;
+    streetAddress: string;
+    locationLabel: string;
+    fullAddress: string;
+    zone: 'Inside Dhaka' | 'Outside Dhaka';
+  } => {
+    const ship = o?.shippingAddress || {};
+    const rawArea = String(ship.area || o?.area || '').trim();
+    const rawCity = String(ship.city || o?.city || '').trim();
+    const rawAddress = String(ship.address || o?.address || '').trim();
+    const isDhakaFlag =
+      typeof ship.isDhaka === 'boolean'
+        ? ship.isDhaka
+        : rawCity.toLowerCase() === 'dhaka' && !/outside/i.test(rawArea);
+
+    const genericOutside = /^(outside\s*dhaka(\s*hub)?|other|general|dhaka)?$/i.test(rawArea);
+    let resolvedArea = rawArea;
+
+    if (!resolvedArea || genericOutside) {
+      if (rawCity && !/^(dhaka|outside\s*dhaka)$/i.test(rawCity)) {
+        resolvedArea = rawCity;
+      } else {
+        const matched = BD_DISTRICTS.find((d) =>
+          rawAddress.toLowerCase().includes(d.toLowerCase())
+        );
+        if (matched) {
+          resolvedArea = matched;
+        } else if (isDhakaFlag) {
+          resolvedArea = rawArea && !/^outside/i.test(rawArea) ? rawArea : 'Dhaka General';
+        } else {
+          resolvedArea = 'Outside Dhaka';
+        }
+      }
+    }
+
+    const cleanArea =
+      normalizeDistrictAlias(resolvedArea) || (isDhakaFlag ? 'Dhaka General' : 'Outside Dhaka');
+    const cleanCity = rawCity
+      ? normalizeDistrictAlias(rawCity)
+      : isDhakaFlag
+      ? 'Dhaka'
+      : cleanArea;
+    const zone: 'Inside Dhaka' | 'Outside Dhaka' = isDhakaFlag ? 'Inside Dhaka' : 'Outside Dhaka';
+    const cleanStreet = rawAddress.replace(/\s+/g, ' ').trim();
+    const locationLabel = cleanStreet || `${cleanArea}${cleanCity ? `, ${cleanCity}` : ''}`;
+
+    const parts: string[] = [];
+    const seenLower = new Set<string>();
+    for (const seg of [cleanStreet, cleanArea, cleanCity]) {
+      const s = seg.trim();
+      if (!s) continue;
+      const low = s.toLowerCase();
+      if (seenLower.has(low)) continue;
+      if (parts.some((existing) => existing.toLowerCase().includes(low))) continue;
+      seenLower.add(low);
+      parts.push(s);
+    }
+
+    return {
+      area: cleanArea,
+      city: cleanCity,
+      streetAddress: cleanStreet,
+      locationLabel,
+      fullAddress: parts.join(', ') || locationLabel,
+      zone,
+    };
+  };
+
+  const normalizeStatusBucket = (
+    o: any
+  ): 'delivered' | 'cancelled' | 'returned' | 'pending' | 'active' => {
+    const raw = String(o?.orderStatus || o?.status || 'pending')
+      .trim()
+      .toLowerCase();
+    if (raw.includes('cancel')) return 'cancelled';
+    if (raw.includes('return') || raw.includes('refund')) return 'returned';
+    if (raw.includes('deliver') && !raw.includes('out')) return 'delivered';
+    if (raw === 'pending') return 'pending';
+    return 'active';
+  };
+
+  const formatStatusLabel = (o: any, bucket: string): string => {
+    const raw = String(o?.orderStatus || o?.status || bucket).trim();
+    if (!raw) return toTitleCase(bucket);
+    return toTitleCase(raw.replace(/_/g, ' '));
+  };
+
+  const normalizePayment = (o: any): 'cod' | 'bkash' | 'nagad' | 'card' => {
+    const pm = String(o?.paymentMethod || 'cod').toLowerCase();
+    if (pm.includes('bkash')) return 'bkash';
+    if (pm.includes('nagad')) return 'nagad';
+    if (pm.includes('card') || pm.includes('ssl') || pm.includes('visa')) return 'card';
+    return 'cod';
+  };
+
+  const formatPaymentLabel = (pm: 'cod' | 'bkash' | 'nagad' | 'card'): string => {
+    if (pm === 'bkash') return 'bKash';
+    if (pm === 'nagad') return 'Nagad';
+    if (pm === 'card') return 'Card / Online';
+    return 'Cash on Delivery';
+  };
+
+  const extractOrderNoteOrReason = (
+    o: any,
+    bucket: 'delivered' | 'cancelled' | 'returned' | 'pending' | 'active'
+  ): string => {
+    const directReason = String(
+      o?.cancellationReason || o?.cancelReason || o?.returnReason || ''
+    ).trim();
+    if (directReason && (bucket === 'cancelled' || bucket === 'returned')) return directReason;
+
+    const timeline = Array.isArray(o?.timeline) ? o.timeline : [];
+    for (let i = timeline.length - 1; i >= 0; i--) {
+      const ev = timeline[i];
+      const st = String(ev?.status || '').toLowerCase();
+      const desc = String(ev?.description || ev?.note || ev?.title || '').trim();
+      if (!desc) continue;
+      if (bucket === 'cancelled' && st.includes('cancel')) return desc;
+      if (bucket === 'returned' && (st.includes('return') || st.includes('refund'))) return desc;
+      if (bucket === 'delivered' && st.includes('deliver') && !st.includes('out')) return desc;
+    }
+
+    const internalNotes = Array.isArray(o?.internalNotes) ? o.internalNotes : [];
+    if (internalNotes.length > 0) {
+      const last = internalNotes[internalNotes.length - 1];
+      const noteText =
+        typeof last === 'string'
+          ? last.trim()
+          : String(last?.note || last?.text || last?.message || '').trim();
+      if (noteText) return noteText;
+    }
+
+    const shipNote = String(
+      o?.shippingAddress?.note || o?.shippingAddress?.notes || o?.customerNote || o?.note || ''
+    ).trim();
+    if (shipNote) return shipNote;
+
+    if (bucket === 'cancelled') return 'Cancelled (no reason note recorded)';
+    if (bucket === 'returned') return 'Returned (no return note recorded)';
+    if (bucket === 'delivered') {
+      return String(o?.courier?.lastCheckpoint || 'Delivered successfully');
+    }
+    return String(o?.courier?.lastCheckpoint || '');
+  };
+
+  // 1) Base Timeframe + Zone + Payment Scope (used to populate availableAreas dropdown cleanly)
+  const scopeBeforeArea = allOrders.filter((o) => {
+    const dayKey = toDhakaDayKey(String(o?.createdAt || ''));
+    if (rangeStartKey && dayKey < rangeStartKey) return false;
+    if (rangeEndKey && dayKey > rangeEndKey) return false;
+    const loc = resolveOrderLocationMeta(o);
+    if (zoneFilter === 'dhaka' && loc.zone !== 'Inside Dhaka') return false;
+    if (zoneFilter === 'outside' && loc.zone !== 'Outside Dhaka') return false;
+    const pm = normalizePayment(o);
+    if (paymentFilter !== 'all' && pm !== paymentFilter) return false;
+    return true;
+  });
+
+  const availableAreasMap = new Map<
+    string,
+    {
+      area: string;
+      zone: 'Inside Dhaka' | 'Outside Dhaka';
+      totalOrders: number;
+      deliveredOrders: number;
+      lostCount: number;
+    }
+  >();
+
+  for (const o of scopeBeforeArea) {
+    const loc = resolveOrderLocationMeta(o);
+    const bucket = normalizeStatusBucket(o);
+    const isLost = bucket === 'cancelled' || bucket === 'returned';
+    if (!availableAreasMap.has(loc.area)) {
+      availableAreasMap.set(loc.area, {
+        area: loc.area,
+        zone: loc.zone,
+        totalOrders: 0,
+        deliveredOrders: 0,
+        lostCount: 0,
+      });
+    }
+    const entry = availableAreasMap.get(loc.area)!;
+    entry.totalOrders++;
+    if (bucket === 'delivered') entry.deliveredOrders++;
+    if (isLost) entry.lostCount++;
+  }
+
+  const availableAreas = Array.from(availableAreasMap.values()).sort(
+    (a, b) => b.totalOrders - a.totalOrders || a.area.localeCompare(b.area)
+  );
+
+  // 2) Full Filtered Scope (includes Specific Area + Search Query)
+  const baseOrders = scopeBeforeArea.filter((o) => {
+    const loc = resolveOrderLocationMeta(o);
+    if (areaFilterLow && areaFilterLow !== 'all' && loc.area.toLowerCase() !== areaFilterLow) {
+      return false;
+    }
+    if (searchQuery) {
+      const itemsText = Array.isArray(o?.items)
+        ? o.items.map((it: any) => `${it?.productName || it?.name || ''} ${it?.sku || ''}`).join(' ')
+        : '';
+      const haystack = [
+        o?.orderNumber,
+        o?.id,
+        o?.customerName,
+        o?.customerPhone,
+        o?.trackingCode,
+        o?.courier?.trackingId,
+        loc.area,
+        loc.city,
+        loc.fullAddress,
+        o?.shippingAddress?.note,
+        itemsText,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
+      if (!haystack.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+
+  // Aggregators across baseOrders (true denominators preserved even when statusFocus is active)
+  type LocationBucket = {
+    key: string;
+    location: string;
+    city: string;
+    orders: number;
+    delivered: number;
+    active: number;
+    pending: number;
+    cancelled: number;
+    returned: number;
+    lostCount: number;
+    revenue: number;
+    deliveredRevenue: number;
+    cancelledValue: number;
+    lastOrderAt: string;
+  };
+
+  const areaMap = new Map<
+    string,
+    {
+      area: string;
+      zone: 'Inside Dhaka' | 'Outside Dhaka';
+      totalOrders: number;
+      deliveredOrders: number;
+      activeOrders: number;
+      pendingOrders: number;
+      cancelledOrders: number;
+      returnedOrders: number;
+      grossRevenue: number;
+      deliveredRevenue: number;
+      totalOrderValue: number;
+      cancelledValue: number;
+      codOrders: number;
+      codDelivered: number;
+      codCancelled: number;
+      onlineOrders: number;
+      onlineDelivered: number;
+      onlineCancelled: number;
+      productHits: Map<string, { name: string; units: number; revenue: number }>;
+      locations: Map<string, LocationBucket>;
+      cancelReasons: Map<string, number>;
+    }
+  >();
+
+  const zoneSummary = {
+    'Inside Dhaka': {
+      zone: 'Inside Dhaka' as const,
+      orders: 0,
+      delivered: 0,
+      cancelled: 0,
+      returned: 0,
+      active: 0,
+      revenue: 0,
+      deliveredRevenue: 0,
+      cancelledValue: 0,
+    },
+    'Outside Dhaka': {
+      zone: 'Outside Dhaka' as const,
+      orders: 0,
+      delivered: 0,
+      cancelled: 0,
+      returned: 0,
+      active: 0,
+      revenue: 0,
+      deliveredRevenue: 0,
+      cancelledValue: 0,
+    },
+  };
+
+  const paymentMap = new Map<
+    'cod' | 'bkash' | 'nagad' | 'card',
+    {
+      method: string;
+      orders: number;
+      cancelled: number;
+      delivered: number;
+      active: number;
+      revenue: number;
+      deliveredRevenue: number;
+      cancelledValue: number;
+    }
+  >([
+    [
+      'cod',
+      {
+        method: 'Cash on Delivery',
+        orders: 0,
+        cancelled: 0,
+        delivered: 0,
+        active: 0,
+        revenue: 0,
+        deliveredRevenue: 0,
+        cancelledValue: 0,
+      },
+    ],
+    [
+      'bkash',
+      {
+        method: 'bKash',
+        orders: 0,
+        cancelled: 0,
+        delivered: 0,
+        active: 0,
+        revenue: 0,
+        deliveredRevenue: 0,
+        cancelledValue: 0,
+      },
+    ],
+    [
+      'nagad',
+      {
+        method: 'Nagad',
+        orders: 0,
+        cancelled: 0,
+        delivered: 0,
+        active: 0,
+        revenue: 0,
+        deliveredRevenue: 0,
+        cancelledValue: 0,
+      },
+    ],
+    [
+      'card',
+      {
+        method: 'Card / Online',
+        orders: 0,
+        cancelled: 0,
+        delivered: 0,
+        active: 0,
+        revenue: 0,
+        deliveredRevenue: 0,
+        cancelledValue: 0,
+      },
+    ],
+  ]);
+
+  const productMap = new Map<
+    string,
+    {
+      productId: string;
+      name: string;
+      sku: string;
+      categoryName: string;
+      units: number;
+      deliveredUnits: number;
+      cancelledUnits: number;
+      ordersCount: number;
+      revenue: number;
+      deliveredRevenue: number;
+      areaUnits: Map<string, number>;
+    }
+  >();
+
+  const categoryMap = new Map<
+    string,
+    {
+      categoryName: string;
+      units: number;
+      ordersCount: number;
+      revenue: number;
+      deliveredRevenue: number;
+      cancelledUnits: number;
+    }
+  >();
+
+  const statusCounts: Record<string, number> = {
+    Pending: 0,
+    Confirmed: 0,
+    'Shipped / In Transit': 0,
+    Delivered: 0,
+    Cancelled: 0,
+    Returned: 0,
+  };
+
+  const hourBuckets = [
+    { id: 'night', label: '12 AM – 6 AM', orders: 0, delivered: 0, cancelled: 0, revenue: 0 },
+    { id: 'morning', label: '6 AM – 12 PM', orders: 0, delivered: 0, cancelled: 0, revenue: 0 },
+    { id: 'afternoon', label: '12 PM – 6 PM', orders: 0, delivered: 0, cancelled: 0, revenue: 0 },
+    { id: 'evening', label: '6 PM – 12 AM', orders: 0, delivered: 0, cancelled: 0, revenue: 0 },
+  ];
+
+  const customerOrderCount = new Map<string, number>();
+
+  let totalRevenue = 0;
+  let totalDeliveredRevenue = 0;
+  let totalOrderValueAll = 0;
+  let totalCancelledValue = 0;
+  let cancelledOrdersCount = 0;
+  let returnedOrdersCount = 0;
+  let deliveredOrdersCount = 0;
+  let pendingOrdersCount = 0;
+  let activeOrdersCount = 0;
+
+  type OrderRecordDto = {
+    id: string;
+    orderNumber: string;
+    createdAt: string;
+    customerName: string;
+    customerPhone: string;
+    area: string;
+    city: string;
+    zone: 'Inside Dhaka' | 'Outside Dhaka';
+    locationLabel: string;
+    fullAddress: string;
+    statusLabel: string;
+    bucket: 'delivered' | 'cancelled' | 'returned' | 'pending' | 'active';
+    paymentMethod: string;
+    paymentKey: 'cod' | 'bkash' | 'nagad' | 'card';
+    total: number;
+    itemsCount: number;
+    itemsSummary: string;
+    courierName: string;
+    trackingCode: string;
+    reasonOrNote: string;
+  };
+
+  const allOrderDtos: OrderRecordDto[] = [];
+
+  for (const o of baseOrders) {
+    const loc = resolveOrderLocationMeta(o);
+    const { area, zone, city, locationLabel, fullAddress } = loc;
+    const bucket = normalizeStatusBucket(o);
+    const pm = normalizePayment(o);
+    const amount = Math.max(0, Number(o?.finalTotal ?? o?.total ?? 0));
+    const isLost = bucket === 'cancelled' || bucket === 'returned';
+    const isDelivered = bucket === 'delivered';
+    const reasonOrNote = extractOrderNoteOrReason(o, bucket);
+
+    const phoneKey =
+      String(o?.customerPhone || '').replace(/\D/g, '').slice(-11) ||
+      String(o?.customerId || o?.id);
+    if (phoneKey) customerOrderCount.set(phoneKey, (customerOrderCount.get(phoneKey) || 0) + 1);
+
+    totalOrderValueAll += amount;
+    if (isLost) {
+      totalCancelledValue += amount;
+    } else {
+      totalRevenue += amount;
+      if (isDelivered) totalDeliveredRevenue += amount;
+    }
+
+    if (bucket === 'cancelled') cancelledOrdersCount++;
+    else if (bucket === 'returned') returnedOrdersCount++;
+    else if (bucket === 'delivered') deliveredOrdersCount++;
+    else if (bucket === 'pending') pendingOrdersCount++;
+    else activeOrdersCount++;
+
+    const rawSt = String(o?.orderStatus || o?.status || 'pending').toLowerCase();
+    if (bucket === 'cancelled') statusCounts.Cancelled++;
+    else if (bucket === 'returned') statusCounts.Returned++;
+    else if (bucket === 'delivered') statusCounts.Delivered++;
+    else if (rawSt.includes('ship') || rawSt.includes('transit') || rawSt.includes('out'))
+      statusCounts['Shipped / In Transit']++;
+    else if (bucket === 'pending') statusCounts.Pending++;
+    else statusCounts.Confirmed++;
+
+    const zEntry = zoneSummary[zone];
+    zEntry.orders++;
+    if (bucket === 'cancelled') {
+      zEntry.cancelled++;
+      zEntry.cancelledValue += amount;
+    } else if (bucket === 'returned') {
+      zEntry.returned++;
+      zEntry.cancelledValue += amount;
+    } else if (bucket === 'delivered') {
+      zEntry.delivered++;
+      zEntry.revenue += amount;
+      zEntry.deliveredRevenue += amount;
+    } else {
+      zEntry.active++;
+      zEntry.revenue += amount;
+    }
+
+    const pEntry = paymentMap.get(pm)!;
+    pEntry.orders++;
+    if (isLost) {
+      pEntry.cancelled++;
+      pEntry.cancelledValue += amount;
+    } else {
+      pEntry.revenue += amount;
+      if (bucket === 'delivered') {
+        pEntry.delivered++;
+        pEntry.deliveredRevenue += amount;
+      } else {
+        pEntry.active++;
+      }
+    }
+
+    const hr = getDhakaHour(String(o?.createdAt || ''));
+    const hb =
+      hr < 6 ? hourBuckets[0] : hr < 12 ? hourBuckets[1] : hr < 18 ? hourBuckets[2] : hourBuckets[3];
+    hb.orders++;
+    if (isLost) hb.cancelled++;
+    else {
+      if (isDelivered) hb.delivered++;
+      hb.revenue += amount;
+    }
+
+    if (!areaMap.has(area)) {
+      areaMap.set(area, {
+        area,
+        zone,
+        totalOrders: 0,
+        deliveredOrders: 0,
+        activeOrders: 0,
+        pendingOrders: 0,
+        cancelledOrders: 0,
+        returnedOrders: 0,
+        grossRevenue: 0,
+        deliveredRevenue: 0,
+        totalOrderValue: 0,
+        cancelledValue: 0,
+        codOrders: 0,
+        codDelivered: 0,
+        codCancelled: 0,
+        onlineOrders: 0,
+        onlineDelivered: 0,
+        onlineCancelled: 0,
+        productHits: new Map(),
+        locations: new Map(),
+        cancelReasons: new Map(),
+      });
+    }
+    const aEntry = areaMap.get(area)!;
+    aEntry.totalOrders++;
+    aEntry.totalOrderValue += amount;
+
+    if (pm === 'cod') {
+      aEntry.codOrders++;
+      if (isDelivered) aEntry.codDelivered++;
+      if (isLost) aEntry.codCancelled++;
+    } else {
+      aEntry.onlineOrders++;
+      if (isDelivered) aEntry.onlineDelivered++;
+      if (isLost) aEntry.onlineCancelled++;
+    }
+
+    if (bucket === 'cancelled') {
+      aEntry.cancelledOrders++;
+      aEntry.cancelledValue += amount;
+      aEntry.cancelReasons.set(reasonOrNote, (aEntry.cancelReasons.get(reasonOrNote) || 0) + 1);
+    } else if (bucket === 'returned') {
+      aEntry.returnedOrders++;
+      aEntry.cancelledValue += amount;
+      aEntry.cancelReasons.set(reasonOrNote, (aEntry.cancelReasons.get(reasonOrNote) || 0) + 1);
+    } else if (bucket === 'delivered') {
+      aEntry.deliveredOrders++;
+      aEntry.grossRevenue += amount;
+      aEntry.deliveredRevenue += amount;
+    } else if (bucket === 'pending') {
+      aEntry.pendingOrders++;
+      aEntry.grossRevenue += amount;
+    } else {
+      aEntry.activeOrders++;
+      aEntry.grossRevenue += amount;
+    }
+
+    // Location aggregation inside each area
+    const locKey = locationLabel.toLowerCase();
+    if (!aEntry.locations.has(locKey)) {
+      aEntry.locations.set(locKey, {
+        key: locKey,
+        location: locationLabel,
+        city,
+        orders: 0,
+        delivered: 0,
+        active: 0,
+        pending: 0,
+        cancelled: 0,
+        returned: 0,
+        lostCount: 0,
+        revenue: 0,
+        deliveredRevenue: 0,
+        cancelledValue: 0,
+        lastOrderAt: String(o?.createdAt || ''),
+      });
+    }
+    const locEntry = aEntry.locations.get(locKey)!;
+    locEntry.orders++;
+    if (String(o?.createdAt || '') > locEntry.lastOrderAt) {
+      locEntry.lastOrderAt = String(o?.createdAt || '');
+    }
+    if (bucket === 'cancelled') {
+      locEntry.cancelled++;
+      locEntry.lostCount++;
+      locEntry.cancelledValue += amount;
+    } else if (bucket === 'returned') {
+      locEntry.returned++;
+      locEntry.lostCount++;
+      locEntry.cancelledValue += amount;
+    } else if (bucket === 'delivered') {
+      locEntry.delivered++;
+      locEntry.revenue += amount;
+      locEntry.deliveredRevenue += amount;
+    } else if (bucket === 'pending') {
+      locEntry.pending++;
+      locEntry.revenue += amount;
+    } else {
+      locEntry.active++;
+      locEntry.revenue += amount;
+    }
+
+    const matchesStatusFocus =
+      statusFocus === 'all' ||
+      (statusFocus === 'success' && bucket === 'delivered') ||
+      (statusFocus === 'active' && (bucket === 'active' || bucket === 'pending')) ||
+      (statusFocus === 'cancelled' && isLost);
+
+    const itemsList = Array.isArray(o?.items) ? o.items : [];
+    const seenCatInOrder = new Set<string>();
+    const seenProdInOrder = new Set<string>();
+    const itemLabels: string[] = [];
+    let itemsCount = 0;
+
+    for (const it of itemsList) {
+      const pid = String(it?.productId || it?.sku || it?.name || 'unknown');
+      const prodRef = productById.get(pid);
+      const pName = String(it?.productName || it?.name || prodRef?.name || 'Product');
+      const sku = String(it?.sku || prodRef?.sku || pid);
+      const qty = Math.max(1, Number(it?.quantity || 1));
+      itemsCount += qty;
+      itemLabels.push(`${pName} ×${qty}`);
+      const lineTotal = Math.max(0, Number(it?.total ?? Number(it?.price || 0) * qty));
+      const catName =
+        String(prodRef?.categoryName || '') ||
+        categoryNameById.get(String(prodRef?.categoryId || '')) ||
+        'General';
+
+      if (!isLost) {
+        const hit = aEntry.productHits.get(pid) || { name: pName, units: 0, revenue: 0 };
+        hit.units += qty;
+        hit.revenue += lineTotal;
+        aEntry.productHits.set(pid, hit);
+      }
+
+      if (!matchesStatusFocus) continue;
+
+      if (!productMap.has(pid)) {
+        productMap.set(pid, {
+          productId: pid,
+          name: pName,
+          sku,
+          categoryName: catName,
+          units: 0,
+          deliveredUnits: 0,
+          cancelledUnits: 0,
+          ordersCount: 0,
+          revenue: 0,
+          deliveredRevenue: 0,
+          areaUnits: new Map(),
+        });
+      }
+      const pmEntry = productMap.get(pid)!;
+      if (!seenProdInOrder.has(pid)) {
+        pmEntry.ordersCount++;
+        seenProdInOrder.add(pid);
+      }
+      if (isLost) {
+        pmEntry.cancelledUnits += qty;
+      } else {
+        pmEntry.units += qty;
+        pmEntry.revenue += lineTotal;
+        if (isDelivered) {
+          pmEntry.deliveredUnits += qty;
+          pmEntry.deliveredRevenue += lineTotal;
+        }
+        pmEntry.areaUnits.set(area, (pmEntry.areaUnits.get(area) || 0) + qty);
+      }
+
+      if (!categoryMap.has(catName)) {
+        categoryMap.set(catName, {
+          categoryName: catName,
+          units: 0,
+          ordersCount: 0,
+          revenue: 0,
+          deliveredRevenue: 0,
+          cancelledUnits: 0,
+        });
+      }
+      const cmEntry = categoryMap.get(catName)!;
+      if (!seenCatInOrder.has(catName)) {
+        cmEntry.ordersCount++;
+        seenCatInOrder.add(catName);
+      }
+      if (isLost) {
+        cmEntry.cancelledUnits += qty;
+      } else {
+        cmEntry.units += qty;
+        cmEntry.revenue += lineTotal;
+        if (isDelivered) cmEntry.deliveredRevenue += lineTotal;
+      }
+    }
+
+    if (matchesStatusFocus) {
+      allOrderDtos.push({
+        id: String(o?.id || o?.orderNumber || ''),
+        orderNumber: String(o?.orderNumber || o?.id || ''),
+        createdAt: String(o?.createdAt || ''),
+        customerName: String(o?.customerName || 'Customer'),
+        customerPhone: String(o?.customerPhone || ''),
+        area,
+        city,
+        zone,
+        locationLabel,
+        fullAddress,
+        statusLabel: formatStatusLabel(o, bucket),
+        bucket,
+        paymentMethod: formatPaymentLabel(pm),
+        paymentKey: pm,
+        total: amount,
+        itemsCount: itemsCount || itemsList.length || 1,
+        itemsSummary: itemLabels.slice(0, 3).join(', ') + (itemLabels.length > 3 ? ` +${itemLabels.length - 3} more` : ''),
+        courierName: String(o?.courier?.providerName || o?.courier?.provider || o?.deliveryProvider || '—'),
+        trackingCode: String(o?.courier?.trackingId || o?.trackingCode || '—'),
+        reasonOrNote,
+      });
+    }
+  }
+
+  // Sort filtered orders newest first
+  allOrderDtos.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+
+  // Daily trend series
+  let trendStart = rangeStartKey || addDaysToKey(todayKey, -29);
+  const trendEnd = rangeEndKey || todayKey;
+  if (range === 'all' && baseOrders.length > 0) {
+    let earliest = todayKey;
+    for (const o of baseOrders) {
+      const k = toDhakaDayKey(String(o?.createdAt || ''));
+      if (k < earliest) earliest = k;
+    }
+    const minCap = addDaysToKey(todayKey, -89);
+    trendStart = earliest < minCap ? minCap : earliest;
+  }
+
+  const dailyBuckets = new Map<
+    string,
+    {
+      date: string;
+      label: string;
+      orders: number;
+      delivered: number;
+      active: number;
+      cancelled: number;
+      revenue: number;
+      deliveredRevenue: number;
+      cancelledValue: number;
+    }
+  >();
+
+  let curDay = trendStart;
+  let guard = 0;
+  while (curDay <= trendEnd && guard < 95) {
+    const dt = new Date(`${curDay}T00:00:00Z`);
+    dailyBuckets.set(curDay, {
+      date: curDay,
+      label: dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+      orders: 0,
+      delivered: 0,
+      active: 0,
+      cancelled: 0,
+      revenue: 0,
+      deliveredRevenue: 0,
+      cancelledValue: 0,
+    });
+    curDay = addDaysToKey(curDay, 1);
+    guard++;
+  }
+
+  for (const o of baseOrders) {
+    const dayKey = toDhakaDayKey(String(o?.createdAt || ''));
+    const entry = dailyBuckets.get(dayKey);
+    if (!entry) continue;
+    const bucket = normalizeStatusBucket(o);
+    const amount = Math.max(0, Number(o?.finalTotal ?? o?.total ?? 0));
+    entry.orders++;
+    if (bucket === 'cancelled' || bucket === 'returned') {
+      entry.cancelled++;
+      entry.cancelledValue += amount;
+    } else if (bucket === 'delivered') {
+      entry.delivered++;
+      entry.revenue += amount;
+      entry.deliveredRevenue += amount;
+    } else {
+      entry.active++;
+      entry.revenue += amount;
+    }
+  }
+
+  const allAreaStats = Array.from(areaMap.values())
+    .map((a) => {
+      const lostCount = a.cancelledOrders + a.returnedOrders;
+      const inProgressCount = a.activeOrders + a.pendingOrders;
+      const cancelRatePct =
+        a.totalOrders > 0 ? Number(((lostCount / a.totalOrders) * 100).toFixed(1)) : 0;
+      const deliveryRatePct =
+        a.totalOrders > 0 ? Number(((a.deliveredOrders / a.totalOrders) * 100).toFixed(1)) : 0;
+      const validFulfillmentRatePct =
+        a.totalOrders > 0
+          ? Number((((a.totalOrders - lostCount) / a.totalOrders) * 100).toFixed(1))
+          : 0;
+      const revenueSharePct =
+        totalRevenue > 0 ? Number(((a.grossRevenue / totalRevenue) * 100).toFixed(1)) : 0;
+      const deliveredSharePct =
+        totalDeliveredRevenue > 0
+          ? Number(((a.deliveredRevenue / totalDeliveredRevenue) * 100).toFixed(1))
+          : 0;
+      const validCount = Math.max(0, a.totalOrders - lostCount);
+      const avgOrderValue = validCount > 0 ? Math.round(a.grossRevenue / validCount) : 0;
+      const topProd =
+        Array.from(a.productHits.values()).sort((x, y) => y.revenue - x.revenue)[0] || null;
+      const riskLevel: 'Healthy' | 'Watch' | 'High Cancel' =
+        cancelRatePct >= 30 ? 'High Cancel' : cancelRatePct >= 15 ? 'Watch' : 'Healthy';
+
+      const locations = Array.from(a.locations.values())
+        .map((l) => ({
+          location: l.location,
+          city: l.city,
+          orders: l.orders,
+          delivered: l.delivered,
+          active: l.active + l.pending,
+          cancelled: l.cancelled,
+          returned: l.returned,
+          lostCount: l.lostCount,
+          revenue: l.revenue,
+          deliveredRevenue: l.deliveredRevenue,
+          cancelledValue: l.cancelledValue,
+          successRatePct: l.orders > 0 ? Number(((l.delivered / l.orders) * 100).toFixed(1)) : 0,
+          cancelRatePct: l.orders > 0 ? Number(((l.lostCount / l.orders) * 100).toFixed(1)) : 0,
+          lastOrderAt: l.lastOrderAt,
+        }))
+        .sort((x, y) => y.orders - x.orders || y.revenue - x.revenue);
+
+      const cancelReasons = Array.from(a.cancelReasons.entries())
+        .map(([reason, count]) => ({ reason, count }))
+        .sort((x, y) => y.count - x.count);
+
+      return {
+        area: a.area,
+        zone: a.zone,
+        totalOrders: a.totalOrders,
+        deliveredOrders: a.deliveredOrders,
+        activeOrders: a.activeOrders,
+        pendingOrders: a.pendingOrders,
+        inProgressOrders: inProgressCount,
+        cancelledOrders: a.cancelledOrders,
+        returnedOrders: a.returnedOrders,
+        lostCount,
+        grossRevenue: a.grossRevenue,
+        deliveredRevenue: a.deliveredRevenue,
+        totalOrderValue: a.totalOrderValue,
+        cancelledValue: a.cancelledValue,
+        avgOrderValue,
+        cancelRatePct,
+        deliveryRatePct,
+        validFulfillmentRatePct,
+        revenueSharePct,
+        deliveredSharePct,
+        codOrders: a.codOrders,
+        codDelivered: a.codDelivered,
+        codCancelled: a.codCancelled,
+        onlineOrders: a.onlineOrders,
+        onlineDelivered: a.onlineDelivered,
+        onlineCancelled: a.onlineCancelled,
+        topProduct: topProd ? topProd.name : '—',
+        riskLevel,
+        locationsCount: locations.length,
+        locations,
+        cancelReasons,
+      };
+    })
+    .sort((x, y) => y.grossRevenue - x.grossRevenue || y.totalOrders - x.totalOrders);
+
+  const areaStats =
+    statusFocus === 'success'
+      ? allAreaStats
+          .filter((a) => a.deliveredOrders > 0)
+          .sort(
+            (x, y) =>
+              y.deliveredOrders - x.deliveredOrders ||
+              y.deliveredRevenue - x.deliveredRevenue ||
+              y.deliveryRatePct - x.deliveryRatePct
+          )
+      : statusFocus === 'active'
+      ? allAreaStats
+          .filter((a) => a.inProgressOrders > 0)
+          .sort((x, y) => y.inProgressOrders - x.inProgressOrders || y.grossRevenue - x.grossRevenue)
+      : statusFocus === 'cancelled'
+      ? allAreaStats
+          .filter((a) => a.lostCount > 0)
+          .sort(
+            (x, y) =>
+              y.lostCount - x.lostCount ||
+              y.cancelRatePct - x.cancelRatePct ||
+              y.cancelledValue - x.cancelledValue
+          )
+      : allAreaStats;
+
+  const topSalesArea = allAreaStats[0] || null;
+  const topOrdersArea = [...allAreaStats].sort((x, y) => y.totalOrders - x.totalOrders)[0] || null;
+  const topSuccessArea =
+    [...allAreaStats]
+      .filter((a) => a.deliveredOrders > 0)
+      .sort(
+        (x, y) =>
+          y.deliveredOrders - x.deliveredOrders ||
+          y.deliveredRevenue - x.deliveredRevenue ||
+          y.deliveryRatePct - x.deliveryRatePct
+      )[0] || null;
+  const topCancelArea =
+    [...allAreaStats]
+      .filter((a) => a.lostCount > 0)
+      .sort((x, y) => y.lostCount - x.lostCount || y.cancelRatePct - x.cancelRatePct)[0] || null;
+
+  const totalLostOrders = cancelledOrdersCount + returnedOrdersCount;
+  const inProgressTotal = activeOrdersCount + pendingOrdersCount;
+  const validOrdersTotal = Math.max(0, baseOrders.length - totalLostOrders);
+  const cancelRatePct =
+    baseOrders.length > 0 ? Number(((totalLostOrders / baseOrders.length) * 100).toFixed(1)) : 0;
+  const deliverySuccessPct =
+    baseOrders.length > 0
+      ? Number(((deliveredOrdersCount / baseOrders.length) * 100).toFixed(1))
+      : 0;
+  const validFulfillmentRatePct =
+    baseOrders.length > 0
+      ? Number(((validOrdersTotal / baseOrders.length) * 100).toFixed(1))
+      : 0;
+  const repeatCustomerOrders = Array.from(customerOrderCount.values()).filter((c) => c > 1).length;
+
+  const topProducts = Array.from(productMap.values())
+    .map((p) => {
+      const bestArea = Array.from(p.areaUnits.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
+      return {
+        productId: p.productId,
+        name: p.name,
+        sku: p.sku,
+        categoryName: p.categoryName,
+        units: p.units,
+        deliveredUnits: p.deliveredUnits,
+        cancelledUnits: p.cancelledUnits,
+        ordersCount: p.ordersCount,
+        revenue: p.revenue,
+        deliveredRevenue: p.deliveredRevenue,
+        topArea: bestArea,
+      };
+    })
+    .sort((a, b) => b.revenue - a.revenue || b.units - a.units || b.cancelledUnits - a.cancelledUnits)
+    .slice(0, 12);
+
+  const topCategories = Array.from(categoryMap.values()).sort(
+    (a, b) => b.revenue - a.revenue || b.units - a.units
+  );
+
+  const zoneBreakdown = Object.values(zoneSummary).map((z) => ({
+    ...z,
+    lostCount: z.cancelled + z.returned,
+    cancelRatePct:
+      z.orders > 0 ? Number((((z.cancelled + z.returned) / z.orders) * 100).toFixed(1)) : 0,
+    deliveryRatePct: z.orders > 0 ? Number(((z.delivered / z.orders) * 100).toFixed(1)) : 0,
+    revenueSharePct: totalRevenue > 0 ? Number(((z.revenue / totalRevenue) * 100).toFixed(1)) : 0,
+  }));
+
+  const paymentBreakdown = Array.from(paymentMap.values()).map((p) => ({
+    ...p,
+    cancelRatePct: p.orders > 0 ? Number(((p.cancelled / p.orders) * 100).toFixed(1)) : 0,
+    deliveryRatePct: p.orders > 0 ? Number(((p.delivered / p.orders) * 100).toFixed(1)) : 0,
+    sharePct: baseOrders.length > 0 ? Number(((p.orders / baseOrders.length) * 100).toFixed(1)) : 0,
+  }));
+
+  const pendingAbandonments = abandonments.filter((a) => a.status === 'pending');
+  const abandonedValue = pendingAbandonments.reduce((sum, a) => sum + Number(a.subtotal || 0), 0);
+
+  const insights: Array<{ type: 'positive' | 'warning' | 'info'; title: string; detail: string }> = [];
+  if (statusFocus === 'cancelled') {
+    if (topCancelArea) {
+      insights.push({
+        type: 'warning',
+        title: `সর্বোচ্চ ক্যান্সেল / রিটার্ন এলাকা: ${topCancelArea.area}`,
+        detail: `${topCancelArea.area} এলাকায় ${topCancelArea.lostCount}টি অর্ডার (${topCancelArea.cancelRatePct}%) ক্যান্সেল বা রিটার্ন হয়েছে — ক্ষতি ৳${topCancelArea.cancelledValue.toLocaleString()}।`,
+      });
+    } else if (baseOrders.length > 0) {
+      insights.push({
+        type: 'positive',
+        title: 'কোনো ক্যান্সেল / রিটার্ন অর্ডার নেই (0%)',
+        detail: 'নির্বাচিত ফিল্টারে কোনো ক্যান্সেল বা রিটার্ন অর্ডার পাওয়া যায়নি।',
+      });
+    }
+  } else if (statusFocus === 'success') {
+    if (topSuccessArea) {
+      insights.push({
+        type: 'positive',
+        title: `সবচেয়ে সফল ডেলিভারি এলাকা: ${topSuccessArea.area}`,
+        detail: `${topSuccessArea.area} এলাকায় ${topSuccessArea.deliveredOrders}টি সফল ডেলিভারি (${topSuccessArea.deliveryRatePct}% success rate) থেকে ৳${topSuccessArea.deliveredRevenue.toLocaleString()} আয় হয়েছে।`,
+      });
+    } else if (baseOrders.length > 0) {
+      insights.push({
+        type: 'info',
+        title: `এখনো ${inProgressTotal}টি অর্ডার ডেলিভারির পথে রয়েছে`,
+        detail: 'নির্বাচিত ফিল্টারে কোনো অর্ডার Delivered স্ট্যাটাসে যায়নি; প্রসেসিং বা শিপড অর্ডার ডেলিভারি হলেই এখানে যুক্ত হবে।',
+      });
+    }
+  } else {
+    if (topSalesArea) {
+      insights.push({
+        type: 'positive',
+        title: `সবচেয়ে বেশি সেল হচ্ছে: ${topSalesArea.area}`,
+        detail: `${topSalesArea.area} থেকে মোট ${topSalesArea.totalOrders}টি অর্ডারে ৳${topSalesArea.grossRevenue.toLocaleString()} নেট সেল এসেছে (মোট সেলের ${topSalesArea.revenueSharePct}%)।`,
+      });
+    }
+    if (topSuccessArea) {
+      insights.push({
+        type: 'positive',
+        title: `সর্বোচ্চ Order Success: ${topSuccessArea.area}`,
+        detail: `${topSuccessArea.area} এলাকায় ${topSuccessArea.deliveredOrders}টি ডেলিভার্ড (${topSuccessArea.deliveryRatePct}% success), সেল ৳${topSuccessArea.deliveredRevenue.toLocaleString()}।`,
+      });
+    }
+    if (topCancelArea) {
+      insights.push({
+        type: 'warning',
+        title: `ক্যান্সেল / রিটার্ন সতর্কতা: ${topCancelArea.area}`,
+        detail: `${topCancelArea.area} এলাকায় ${topCancelArea.lostCount}টি অর্ডার (${topCancelArea.cancelRatePct}%) ক্যান্সেল/রিটার্ন হয়েছে, মূল্য ৳${topCancelArea.cancelledValue.toLocaleString()}।`,
+      });
+    } else if (baseOrders.length > 0) {
+      insights.push({
+        type: 'info',
+        title: 'ক্যান্সেল রেট নিয়ন্ত্রণে রয়েছে (0%)',
+        detail: 'নির্বাচিত ফিল্টারে কোনো ক্যান্সেল বা রিটার্ন অর্ডার পাওয়া যায়নি।',
+      });
+    }
+  }
+
+  const codStats = paymentBreakdown.find((p) => p.method === 'Cash on Delivery');
+  if (codStats && baseOrders.length > 0 && insights.length < 3) {
+    insights.push({
+      type: 'info',
+      title: `পেমেন্ট ট্রেন্ড: ${codStats.sharePct}% Cash on Delivery`,
+      detail: `COD-তে ${codStats.orders}টি অর্ডার (ডেলিভার্ড ${codStats.delivered}, ক্যান্সেল ${codStats.cancelRatePct}%) এবং অনলাইন পেমেন্টে ${baseOrders.length - codStats.orders}টি অর্ডার এসেছে।`,
+    });
+  }
+
+  res.json({
+    success: true,
+    range,
+    from: rangeStartKey,
+    to: rangeEndKey || todayKey,
+    zoneFilter,
+    areaFilter: areaFilter || 'all',
+    paymentFilter,
+    statusFocus,
+    searchQuery,
+    lastUpdatedAt: new Date().toISOString(),
+    summary: {
+      totalOrders: baseOrders.length,
+      validOrders: validOrdersTotal,
+      deliveredOrders: deliveredOrdersCount,
+      activeOrders: activeOrdersCount,
+      pendingOrders: pendingOrdersCount,
+      inProgressOrders: inProgressTotal,
+      cancelledOrders: cancelledOrdersCount,
+      returnedOrders: returnedOrdersCount,
+      totalLostOrders,
+      grossRevenue: totalRevenue,
+      deliveredRevenue: totalDeliveredRevenue,
+      totalOrderValue: totalOrderValueAll,
+      cancelledValue: totalCancelledValue,
+      avgOrderValue: validOrdersTotal > 0 ? Math.round(totalRevenue / validOrdersTotal) : 0,
+      cancelRatePct,
+      deliverySuccessPct,
+      validFulfillmentRatePct,
+      uniqueCustomers: customerOrderCount.size,
+      repeatCustomerOrders,
+      abandonedCartsCount: pendingAbandonments.length,
+      abandonedValue,
+      matchedOrdersCount: allOrderDtos.length,
+    },
+    availableAreas,
+    topSalesArea,
+    topOrdersArea,
+    topSuccessArea,
+    topCancelArea,
+    zoneBreakdown,
+    areaStats,
+    allAreaStatsCount: allAreaStats.length,
+    filteredOrders: allOrderDtos.slice(0, 300),
+    dailySeries: Array.from(dailyBuckets.values()),
+    topProducts,
+    topCategories,
+    paymentBreakdown,
+    hourBuckets,
+    statusBreakdown: Object.entries(statusCounts).map(([label, count]) => ({
+      label,
+      count,
+      pct: baseOrders.length > 0 ? Number(((count / baseOrders.length) * 100).toFixed(1)) : 0,
+    })),
+    insights: insights.slice(0, 3),
+  });
+});
+
 // ==========================================
 // CART ABANDONMENT, ENTRY REPORT & CRM
 // ==========================================

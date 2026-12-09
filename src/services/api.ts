@@ -1185,6 +1185,29 @@ export const api = {
       orders: any[];
       error?: string;
     }>(`/api/tracking?q=${encodeURIComponent(query)}`),
+
+  getOrderAnalytics: (params?: {
+    range?: 'today' | '7d' | '14d' | '30d' | '90d' | 'all' | 'custom';
+    from?: string;
+    to?: string;
+    zone?: 'all' | 'dhaka' | 'outside';
+    area?: string;
+    payment?: 'all' | 'cod' | 'bkash' | 'nagad' | 'card';
+    statusFocus?: 'all' | 'success' | 'active' | 'cancelled';
+    q?: string;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.range) qs.set('range', params.range);
+    if (params?.from) qs.set('from', params.from);
+    if (params?.to) qs.set('to', params.to);
+    if (params?.zone) qs.set('zone', params.zone);
+    if (params?.area && params.area !== 'all') qs.set('area', params.area);
+    if (params?.payment) qs.set('payment', params.payment);
+    if (params?.statusFocus) qs.set('statusFocus', params.statusFocus);
+    if (params?.q && params.q.trim()) qs.set('q', params.q.trim());
+    const queryStr = qs.toString();
+    return fetchJson<any>(`/api/admin/order-analytics${queryStr ? `?${queryStr}` : ''}`);
+  },
 };
 
 
